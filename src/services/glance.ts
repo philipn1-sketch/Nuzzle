@@ -40,10 +40,23 @@ let lastActivity = '';
 let shown = false;
 
 /** Resolves true when the timer is on the lock screen. */
-export async function syncActivity(props: ActivityProps | null, staleAt?: number): Promise<boolean> {
+let queue: Promise<unknown> = Promise.resolve();
+
+/**
+ * Runs one update at a time. Starting a feed sends two updates back to back, and if both looked before
+ * either had started a timer, both would start one and the lock screen showed two cards.
+ */
+export function syncActivity(props: ActivityProps | null, staleAt?: number): Promise<boolean> {
+  const run = queue.then(() => sync(props, staleAt));
+  queue = run.catch(() => undefined);
+  return run;
+}
+
+async function sync(props: ActivityProps | null, staleAt?: number): Promise<boolean> {
   if (Platform.OS !== 'ios') return false;
   const key = JSON.stringify([props, staleAt]);
-  if (key === lastActivity) return shown;
+  // still go through when there's a spare card, so it gets cleared away
+  if (key === lastActivity && FeedActivity.getInstances().length <= 1) return shown;
   lastActivity = key;
   try {
     const running = FeedActivity.getInstances();
