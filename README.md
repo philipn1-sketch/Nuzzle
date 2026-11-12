@@ -1,6 +1,6 @@
 # Nuzzle
 
-A calm nursing and feeding tracker for iPhone, with a home and lock screen widget, a live lock screen timer,
+A calm breastfeeding tracker for iPhone, with a home and lock screen widget, a live lock screen timer,
 an Apple Watch app, Siri shortcuts, and backup and sharing between two phones with a family code.
 
 Built with Expo (React Native and TypeScript). Pip Flap lives in its own repository, Game.
