@@ -20,11 +20,11 @@ Shared by every language:
 
 **Name:** Nuzzle: Feeding Tracker
 
-**Subtitle:** Breastfeeding timer and log
+**Subtitle:** Nursing timer and feed log
 
 **Promotional text:** Tap a side to start. Nuzzle remembers which side is next, shows the time since the last feed on your lock screen, and reminds you when the next one is due.
 
-**Keywords:** breastfeeding,nursing,baby,feed,timer,newborn,bottle,nappy,diaper,pump,sleep,log,tracker,left,right
+**Keywords:** lactation,nurse,baby,feeding,newborn,bottle,nappy,diaper,pump,sleep,tracker,left,right,mum,mom,latch
 
 **Description:**
 
@@ -66,7 +66,7 @@ Payment is charged to your Apple ID. The monthly plan renews automatically unles
 
 **Promotional text:** Touchez un côté pour commencer. Nuzzle retient le prochain côté, affiche le temps depuis la dernière tétée sur l'écran verrouillé et vous rappelle la suivante.
 
-**Keywords:** allaitement,tétée,bébé,biberon,minuteur,nouveau-né,couche,tire-lait,sommeil,suivi,sein,gauche,droite
+**Keywords:** allaitement,tétée,bébé,biberon,minuteur,nouveau-né,couche,tire-lait,sommeil,suivi,lait,gauche,droite
 
 **Description:**
 
@@ -108,7 +108,7 @@ Le paiement est facturé à votre identifiant Apple. L'abonnement mensuel se ren
 
 **Promotional text:** Tippe auf eine Seite, um zu starten. Nuzzle merkt sich die nächste Seite, zeigt die Zeit seit der letzten Mahlzeit auf dem Sperrbildschirm und erinnert dich rechtzeitig.
 
-**Keywords:** stillen,stillzeit,baby,fläschchen,timer,neugeborenes,windel,abpumpen,schlaf,protokoll,brust
+**Keywords:** stillen,stillzeit,baby,fläschchen,timer,neugeborenes,windel,abpumpen,schlaf,protokoll,säugling
 
 **Description:**
 
@@ -150,7 +150,7 @@ Die Zahlung erfolgt über deine Apple-ID. Das Monatsabo verlängert sich automat
 
 **Promotional text:** Toca un lado para empezar. Nuzzle recuerda el siguiente lado, muestra el tiempo desde la última toma en la pantalla bloqueada y te avisa de la próxima.
 
-**Keywords:** lactancia,toma,bebé,biberón,temporizador,recién nacido,pañal,extractor,sueño,registro,pecho
+**Keywords:** lactancia,toma,bebé,biberón,temporizador,recién nacido,pañal,extractor,sueño,registro,lactante
 
 **Description:**
 
@@ -192,7 +192,7 @@ El pago se carga a tu Apple ID. La suscripción mensual se renueva automáticame
 
 **Promotional text:** Tocca un lato per iniziare. Nuzzle ricorda il prossimo lato, mostra il tempo dall'ultima poppata sulla schermata di blocco e ti avvisa per la successiva.
 
-**Keywords:** allattamento,poppata,neonato,biberon,timer,bimbo,pannolino,tiralatte,sonno,diario,seno
+**Keywords:** allattamento,poppata,neonato,biberon,timer,bimbo,pannolino,tiralatte,sonno,diario,lattante
 
 **Description:**
 
@@ -234,7 +234,7 @@ Il pagamento viene addebitato sul tuo ID Apple. L'abbonamento mensile si rinnova
 
 **Promotional text:** Toque em um lado para começar. O Nuzzle lembra o próximo lado, mostra o tempo desde a última mamada na tela bloqueada e avisa quando for a próxima.
 
-**Keywords:** amamentação,mamada,bebê,mamadeira,cronômetro,recém-nascido,fralda,ordenha,sono,registro,peito
+**Keywords:** amamentação,mamada,bebê,mamadeira,cronômetro,recém-nascido,fralda,ordenha,sono,registro,lactente
 
 **Description:**
 
@@ -272,11 +272,11 @@ O pagamento é cobrado no seu ID Apple. A assinatura mensal renova automaticamen
 
 **Name:** Nuzzle: voedingen bijhouden
 
-**Subtitle:** Timer voor borstvoeding
+**Subtitle:** Voedingstimer en logboek
 
 **Promotional text:** Tik op een kant om te beginnen. Nuzzle onthoudt de volgende kant, toont de tijd sinds de laatste voeding op je toegangsscherm en herinnert je aan de volgende.
 
-**Keywords:** borstvoeding,voeding,baby,fles,timer,pasgeboren,luier,kolven,slaap,logboek,borst,links,rechts
+**Keywords:** voeden,voeding,aanleggen,baby,fles,timer,pasgeboren,luier,kolven,slaap,logboek,links,rechts
 
 **Description:**
 
