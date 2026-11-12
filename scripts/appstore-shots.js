@@ -1,12 +1,14 @@
 // App Store screenshots for the 6.9 inch iPhone (1320 x 2868), in every language, with a caption.
 // Run: npx expo export --platform web, node scripts/serve-web.js 8811, then node scripts/appstore-shots.js
 // Optionally pass languages to make: node scripts/appstore-shots.js fr de
+// The shots depend on the time of day. Set SHOT_TIME to pin it, e.g. SHOT_TIME=2026-11-11T15:03:00 for mid afternoon.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
 const OUT = path.join(__dirname, '..', 'docs', 'appstore', 'screenshots');
 const MIN = 60000, H = 60 * MIN;
+const FIXED = process.env.SHOT_TIME ? Date.parse(process.env.SHOT_TIME) : null;
 
 const LANGS = {
   en: { locale: 'en-AU', captions: ['One tap to start. Nuzzle remembers the side.', 'See the time since the last feed', 'Every feed, bottle and nappy', 'The whole week at a glance', 'A gentle plan for her age', 'Log anything in two taps'] },
@@ -68,10 +70,11 @@ h1{font-family:${font};font-weight:800;color:#F4E9EF;font-size:31px;line-height:
     const dir = path.join(OUT, lang);
     fs.mkdirSync(dir, { recursive: true });
     const pg = await b.newPage({ viewport: { width: 402, height: 874 }, deviceScaleFactor: 3, locale });
+    if (FIXED) await pg.clock.install({ time: new Date(FIXED) });
     const raw = [];
     const shoot = async () => raw.push(`data:image/png;base64,${(await pg.screenshot()).toString('base64')}`);
     const seed = async (feeding) => {
-      const now = Date.now();
+      const now = FIXED ?? Date.now();
       const { settings, feeds, entries } = sample(now, feeding);
       await pg.goto('http://localhost:8811/');
       await pg.evaluate(([s, f, e]) => {

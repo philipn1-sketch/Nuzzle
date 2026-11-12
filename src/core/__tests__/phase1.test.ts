@@ -25,7 +25,7 @@ describe('bottle feeds', () => {
   it('start the reminder from the bottle and still name the last side', () => {
     const plan = planReminder([breast(0, 'L'), bottle(90)], DEFAULT_SETTINGS, T0 + 100 * MIN, 'Daphne')!;
     expect(plan.at).toBe(T0 + 210 * MIN);
-    expect(plan.body).toBe("It has been 2h since Daphne's last feed started. It was a bottle. The last breast feed ended on the left.");
+    expect(plan.body).toBe("It has been 2h since Daphne's last feed started. It was a bottle. The last nursing feed ended on the left.");
     expect(planReminder([bottle(0)], DEFAULT_SETTINGS, T0)!.body).toBe("It has been 2h since Baby's last feed started. It was a bottle.");
   });
 

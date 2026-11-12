@@ -44,7 +44,7 @@ export function planReminder(feeds: Feed[], settings: Settings, now: number, nam
   const side = !breast
     ? t('It was a bottle.')
     : isBottle(last)
-      ? t('It was a bottle. The last breast feed ended on the {side}.', { side: sideWord(endSide(breast)) })
+      ? t('It was a bottle. The last nursing feed ended on the {side}.', { side: sideWord(endSide(breast)) })
       : t('Ended on the {side}.', { side: sideWord(endSide(last)) });
   return { at, body: `${t("It has been {time} since {name}'s last feed started.", { time: span(interval), name })} ${side}` };
 }

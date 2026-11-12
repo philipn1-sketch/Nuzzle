@@ -25,7 +25,7 @@ export function Week({ feeds, now, units }: { feeds: Feed[]; now: number; units:
   const summary = (i: number) => {
     const d = days[i];
     const bottles = d.bottleMl > 0 ? `, ${t('bottles {amount}', { amount: amount(d.bottleMl, units) })}` : '';
-    return `${short(d.dayStart, i === days.length - 1)}, ${feedsWord(d.count)}, ${t('{time} on the breast', { time: spanWords(d.breastMs) })}${bottles}`;
+    return `${short(d.dayStart, i === days.length - 1)}, ${feedsWord(d.count)}, ${t('{time} nursing', { time: spanWords(d.breastMs) })}${bottles}`;
   };
 
   const blockStyle = (b: Block) => {
@@ -56,7 +56,7 @@ export function Week({ feeds, now, units }: { feeds: Feed[]; now: number; units:
         </View>
       </View>
       <T tone="muted" style={type.small} testID="week-picked">
-        {t('Today {feeds} · {time} on the breast', { feeds: feedsWord(days[days.length - 1].count), time: breastWord(days[days.length - 1].breastMs) })}
+        {t('Today {feeds} · {time} nursing', { feeds: feedsWord(days[days.length - 1].count), time: breastWord(days[days.length - 1].breastMs) })}
       </T>
     </Card>
   );

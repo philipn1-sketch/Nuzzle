@@ -80,7 +80,7 @@ export default function FeedEditor() {
           label={t('Feed type')}
           value={draft.kind ?? 'breast'}
           onChange={(v) => set({ kind: v })}
-          options={[{ value: 'breast', label: t('Breast') }, { value: 'bottle', label: t('Bottle') }]}
+          options={[{ value: 'breast', label: t('Nursing') }, { value: 'bottle', label: t('Bottle') }]}
         />
         <Pressable
           testID="when"
@@ -136,7 +136,7 @@ export default function FeedEditor() {
               label={t('Milk')}
               value={draft.milk ?? 'breast'}
               onChange={(v) => set({ milk: v })}
-              options={[{ value: 'breast', label: t('Breast milk') }, { value: 'formula', label: t('Formula') }]}
+              options={[{ value: 'breast', label: t('Expressed milk') }, { value: 'formula', label: t('Formula') }]}
             />
           </View>
         ) : (

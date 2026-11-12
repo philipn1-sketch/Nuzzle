@@ -83,7 +83,7 @@ const ML_PER_OZ = 29.5735;
 export const toOz = (ml: number): number => Math.round((ml / ML_PER_OZ) * 2) / 2;
 export const fromOz = (oz: number): number => Math.round(oz * ML_PER_OZ);
 export const amount = (ml: number, units: 'ml' | 'oz'): string => (units === 'oz' ? `${toOz(ml)} oz` : `${ml} ml`);
-export const milkWord = (m: 'breast' | 'formula'): string => (m === 'formula' ? t('formula') : t('breast milk'));
+export const milkWord = (m: 'breast' | 'formula'): string => (m === 'formula' ? t('formula') : t('expressed milk'));
 
 /** A clock time of day, such as 9:00 PM, in her phone's own format. */
 export const clockTime = (hour: number, minute: number): string => timeOf(new Date(2000, 0, 1, hour, minute).getTime());

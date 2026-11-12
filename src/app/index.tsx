@@ -80,7 +80,7 @@ export default function Home() {
   const ringColor = active ? (active.status === 'paused' ? p.muted : sideColor(p, endSide(active))) : overdue ? p.ink : p.muted;
   // history badge over the side the last breast feed ended on
   const badgeSide = !active && lastSide ? endSide(lastSide) : null;
-  const badgeText = last && lastSide ? (last === lastSide ? t('Last feed · {time}', { time: timeOf(feedStart(last)) }) : t('Last breast · {time}', { time: timeOf(feedStart(lastSide)) })) : '';
+  const badgeText = last && lastSide ? (last === lastSide ? t('Last feed · {time}', { time: timeOf(feedStart(last)) }) : t('Last nursing · {time}', { time: timeOf(feedStart(lastSide)) })) : '';
 
   // the first launch questions, until they are answered or skipped
   if (!settings.onboarded && app.allFeeds.length === 0) return <Redirect href="/welcome" />;

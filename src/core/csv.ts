@@ -34,7 +34,7 @@ export function feedsToCsv(
     const r = sideMs(f, 'R', now);
     const bottle = isBottle(f);
     lines.push({ t: feedStart(f), line: [
-      quote(nameOf(f)), date(feedStart(f)), time(feedStart(f)), time(feedEnd(f, now)), bottle ? 'bottle' : 'breast',
+      quote(nameOf(f)), date(feedStart(f)), time(feedStart(f)), time(feedEnd(f, now)), bottle ? 'bottle' : 'nursing',
       minutes(l), minutes(r), minutes(l + r), bottle ? '' : sideWord(endSide(f)),
       bottle ? String(f.bottle?.amountMl ?? 0) : '', bottle && f.bottle ? milkWord(f.bottle.milk) : '', quote(f.note ?? ''), '',
     ].join(',') });
