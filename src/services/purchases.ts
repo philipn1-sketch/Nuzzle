@@ -1,12 +1,13 @@
+import { Platform } from 'react-native';
 import {
   fetchProducts, finishTransaction, getAvailablePurchases, initConnection, isUserCancelledError, purchaseErrorListener,
   purchaseUpdatedListener, requestPurchase, restorePurchases, type Purchase,
 } from 'expo-iap';
 
 /**
- * Buying Nuzzle Plus through Apple's own in-app purchases: a monthly subscription, or once for life.
- * Both are set up in App Store Connect with these product IDs, and both have Family Sharing on, so
- * one purchase covers everyone in the same Apple family.
+ * Buying Nuzzle Plus through the phone's own store: a monthly subscription, or once for life.
+ * Both are set up in App Store Connect and in Google Play with these product IDs. On iPhone both
+ * have Family Sharing on, so one purchase covers everyone in the same Apple family.
  */
 export type Product = 'monthly' | 'lifetime';
 export type BuyResult = 'bought' | 'pending' | 'cancelled' | 'failed';
@@ -48,7 +49,17 @@ export async function storePrices(): Promise<Partial<Record<Product, string>>> {
   }
 }
 
-/** Opens Apple's purchase sheet and waits for the answer. */
+/** Google Play sells a subscription through one of its offers, named by a token; the App Store needs none. */
+async function playOffers(sku: string): Promise<{ sku: string; offerToken: string }[]> {
+  if (Platform.OS !== 'android') return [];
+  const products = await fetchProducts({ skus: [sku], type: 'subs' });
+  const offers = (products ?? []).flatMap((p) => ('subscriptionOffers' in p ? p.subscriptionOffers ?? [] : []));
+  const offerToken = offers.find((o) => o.offerTokenAndroid)?.offerTokenAndroid;
+  if (!offerToken) throw new Error('no subscription offer');
+  return [{ sku, offerToken }];
+}
+
+/** Opens the store's purchase sheet and waits for the answer. */
 export async function buy(product: Product): Promise<BuyResult> {
   if (!(await connect())) return 'failed';
   const sku = PRODUCT_IDS[product];
@@ -69,10 +80,14 @@ export async function buy(product: Product): Promise<BuyResult> {
       finish('bought');
     });
     const bad = purchaseErrorListener((e) => finish(isUserCancelledError(e) ? 'cancelled' : 'failed'));
-    const request = { apple: { sku } };
-    (product === 'monthly' ? requestPurchase({ request, type: 'subs' }) : requestPurchase({ request, type: 'in-app' })).catch((e: unknown) =>
-      finish(isUserCancelledError(e) ? 'cancelled' : 'failed'),
-    );
+    const fail = (e: unknown) => finish(isUserCancelledError(e) ? 'cancelled' : 'failed');
+    if (product === 'lifetime') {
+      requestPurchase({ request: { apple: { sku }, google: { skus: [sku] } }, type: 'in-app' }).catch(fail);
+      return;
+    }
+    playOffers(sku)
+      .then((subscriptionOffers) => requestPurchase({ request: { apple: { sku }, google: { skus: [sku], subscriptionOffers } }, type: 'subs' }))
+      .catch(fail);
   });
 }
 
