@@ -396,6 +396,12 @@ const de: Dictionary = {
   "{time} after a feed starts.": "{time} nach Beginn einer Mahlzeit.",
   "{time} nursing": "{time} gestillt",
   "{time} since the last feed started": "{time} seit Beginn der letzten Mahlzeit",
+  "Google Play couldn't finish that. Nothing was charged; please try again.": "Google Play konnte das nicht abschließen. Es wurde nichts berechnet; bitte versuche es erneut.",
+  "No earlier purchase was found for this Google account.": "Für dieses Google-Konto wurde kein früherer Kauf gefunden.",
+  "Couldn't reach Google Play. Check the connection and try again.": "Google Play nicht erreichbar. Prüfe die Verbindung und versuche es erneut.",
+  "Opening Google Play": "Google Play wird geöffnet",
+  "Payment is charged to your Google Play account. Monthly renews automatically at {price} until you cancel it in Google Play, under Payments and subscriptions.": "Die Zahlung erfolgt über dein Google Play-Konto. Das Monatsabo verlängert sich automatisch zu {price}, bis du es in Google Play unter Zahlungen und Abos kündigst.",
+  "One payment, charged to your Google Play account.": "Eine Zahlung über dein Google Play-Konto.",
 };
 
 export default de;

@@ -396,6 +396,12 @@ const ja: Dictionary = {
   "{time} after a feed starts.": "授乳開始から{time}後。",
   "{time} nursing": "母乳 {time}",
   "{time} since the last feed started": "前回の授乳開始から{time}",
+  "Google Play couldn't finish that. Nothing was charged; please try again.": "Google Play で処理を完了できませんでした。請求は発生していません。もう一度お試しください。",
+  "No earlier purchase was found for this Google account.": "この Google アカウントでの以前の購入は見つかりませんでした。",
+  "Couldn't reach Google Play. Check the connection and try again.": "Google Play に接続できません。接続を確認して、もう一度お試しください。",
+  "Opening Google Play": "Google Play を開いています",
+  "Payment is charged to your Google Play account. Monthly renews automatically at {price} until you cancel it in Google Play, under Payments and subscriptions.": "お支払いは Google Play アカウントに請求されます。月額プランは、Google Play の「お支払いと定期購入」で解約するまで {price} で自動更新されます。",
+  "One payment, charged to your Google Play account.": "1 回のお支払いで、Google Play アカウントに請求されます。",
 };
 
 export default ja;

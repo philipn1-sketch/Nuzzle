@@ -396,6 +396,12 @@ const ko: Dictionary = {
   "{time} after a feed starts.": "수유 시작 {time} 후.",
   "{time} nursing": "모유 {time}",
   "{time} since the last feed started": "지난 수유 시작부터 {time}",
+  "Google Play couldn't finish that. Nothing was charged; please try again.": "Google Play에서 완료하지 못했습니다. 요금은 청구되지 않았습니다. 다시 시도해 주세요.",
+  "No earlier purchase was found for this Google account.": "이 Google 계정으로 이전에 구매한 내역이 없습니다.",
+  "Couldn't reach Google Play. Check the connection and try again.": "Google Play에 연결할 수 없습니다. 연결을 확인하고 다시 시도해 주세요.",
+  "Opening Google Play": "Google Play 여는 중",
+  "Payment is charged to your Google Play account. Monthly renews automatically at {price} until you cancel it in Google Play, under Payments and subscriptions.": "결제는 Google Play 계정으로 청구됩니다. 월간 플랜은 Google Play의 결제 및 정기 결제에서 해지할 때까지 {price}에 자동 갱신됩니다.",
+  "One payment, charged to your Google Play account.": "한 번 결제하며, Google Play 계정으로 청구됩니다.",
 };
 
 export default ko;

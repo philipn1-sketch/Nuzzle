@@ -396,6 +396,12 @@ const nl: Dictionary = {
   "{time} after a feed starts.": "{time} na het begin van een voeding.",
   "{time} nursing": "{time} aangelegd",
   "{time} since the last feed started": "{time} sinds het begin van de laatste voeding",
+  "Google Play couldn't finish that. Nothing was charged; please try again.": "Google Play kon dat niet afronden. Er is niets afgeschreven; probeer het opnieuw.",
+  "No earlier purchase was found for this Google account.": "Er is geen eerdere aankoop gevonden voor dit Google-account.",
+  "Couldn't reach Google Play. Check the connection and try again.": "Google Play is niet bereikbaar. Controleer de verbinding en probeer het opnieuw.",
+  "Opening Google Play": "Google Play wordt geopend",
+  "Payment is charged to your Google Play account. Monthly renews automatically at {price} until you cancel it in Google Play, under Payments and subscriptions.": "De betaling wordt via je Google Play-account afgeschreven. Het maandabonnement wordt automatisch verlengd voor {price} totdat je het opzegt in Google Play, onder Betalingen en abonnementen.",
+  "One payment, charged to your Google Play account.": "Eén betaling, via je Google Play-account.",
 };
 
 export default nl;

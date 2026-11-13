@@ -396,6 +396,12 @@ const es: Dictionary = {
   "{time} after a feed starts.": "{time} después de que empiece una toma.",
   "{time} nursing": "{time} de lactancia",
   "{time} since the last feed started": "{time} desde que empezó la última toma",
+  "Google Play couldn't finish that. Nothing was charged; please try again.": "Google Play no pudo completarlo. No se ha cobrado nada; inténtalo de nuevo.",
+  "No earlier purchase was found for this Google account.": "No se encontró ninguna compra anterior para esta cuenta de Google.",
+  "Couldn't reach Google Play. Check the connection and try again.": "No se pudo conectar con Google Play. Revisa la conexión e inténtalo de nuevo.",
+  "Opening Google Play": "Abriendo Google Play",
+  "Payment is charged to your Google Play account. Monthly renews automatically at {price} until you cancel it in Google Play, under Payments and subscriptions.": "El pago se carga a tu cuenta de Google Play. La suscripción mensual se renueva automáticamente a {price} hasta que la canceles en Google Play, en Pagos y suscripciones.",
+  "One payment, charged to your Google Play account.": "Un solo pago, cargado a tu cuenta de Google Play.",
 };
 
 export default es;

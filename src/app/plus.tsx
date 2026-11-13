@@ -1,10 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { PillButton, PrimaryButton, QuietButton, Screen, T, TopBar } from '../components/ui';
 import { PLUS_FEATURES, plusStatus, PRICES, TRIAL_DAYS, type PlusFeature } from '../core/plus';
-import { PRIVACY_URL, TERMS_URL } from '../config';
+import { PLAY_TERMS_URL, PRIVACY_URL, TERMS_URL } from '../config';
 import { buy, restore, storePrices, type Product } from '../services/purchases';
 import { useApp } from '../state/AppState';
 import { usePalette } from '../state/theme';
@@ -28,8 +28,12 @@ export default function Plus() {
   const price = (k: Product) => (prices[k] ? t(k === 'lifetime' ? '{price} once' : '{price} a month', { price: prices[k]! }) : t(PRICES[k]));
   const owned = settings.plus?.owned !== undefined;
 
-  const first = PLUS_FEATURES.find((f) => f.id === (feature as PlusFeature));
-  const list = first ? [first, ...PLUS_FEATURES.filter((f) => f !== first)] : PLUS_FEATURES;
+  // Android has no Home screen widget yet, so Plus doesn't offer one there.
+  const features = Platform.OS === 'android' ? PLUS_FEATURES.filter((f) => f.id !== 'widget') : PLUS_FEATURES;
+  const first = features.find((f) => f.id === (feature as PlusFeature));
+  const list = first ? [first, ...features.filter((f) => f !== first)] : features;
+  // Google Play on Android, the App Store everywhere else.
+  const play = Platform.OS === 'android';
 
   const unlock = (what: Product) => updateSettings({ plus: { ...settings.plus, owned: what } });
   const onBuy = async () => {
@@ -41,16 +45,18 @@ export default function Plus() {
       unlock(product);
       router.back();
     } else if (r === 'pending') setMessage(t('Waiting for approval. Nuzzle Plus turns on as soon as it is approved.'));
-    else if (r === 'failed') setMessage(t("The App Store couldn't finish that. Nothing was charged; please try again."));
+    else if (r === 'failed')
+      setMessage(play ? t("Google Play couldn't finish that. Nothing was charged; please try again.") : t("The App Store couldn't finish that. Nothing was charged; please try again."));
   };
   const onRestore = async () => {
     setMessage(null);
     try {
       const r = await restore();
       if (r) unlock(r);
-      setMessage(r ? t('Nuzzle Plus is back on this phone.') : t('No earlier purchase was found for this Apple ID.'));
+      const none = play ? t('No earlier purchase was found for this Google account.') : t('No earlier purchase was found for this Apple ID.');
+      setMessage(r ? t('Nuzzle Plus is back on this phone.') : none);
     } catch {
-      setMessage(t("Couldn't reach the App Store. Check the connection and try again."));
+      setMessage(play ? t("Couldn't reach Google Play. Check the connection and try again.") : t("Couldn't reach the App Store. Check the connection and try again."));
     }
   };
 
@@ -91,19 +97,23 @@ export default function Plus() {
           </View>
           {message && <T accessibilityLiveRegion="polite" style={[type.label, { textAlign: 'center' }]}>{message}</T>}
           <PrimaryButton
-            label={busy ? t('Opening the App Store') : t('Get Nuzzle Plus for {price}', { price: price(product) })}
+            label={busy ? (play ? t('Opening Google Play') : t('Opening the App Store')) : t('Get Nuzzle Plus for {price}', { price: price(product) })}
             onPress={busy ? () => {} : onBuy}
             testID="plus-buy"
           />
           <T tone="muted" style={[type.small, { textAlign: 'center' }]}>
-            {product === 'monthly'
-              ? t('Payment is charged to your Apple ID. Monthly renews automatically at {price} unless cancelled at least 24 hours before the month ends, in Settings, your name, Subscriptions.', { price: price('monthly') })
-              : t('One payment, charged to your Apple ID. Shared with your Apple family.')}
+            {play
+              ? product === 'monthly'
+                ? t('Payment is charged to your Google Play account. Monthly renews automatically at {price} until you cancel it in Google Play, under Payments and subscriptions.', { price: price('monthly') })
+                : t('One payment, charged to your Google Play account.')
+              : product === 'monthly'
+                ? t('Payment is charged to your Apple ID. Monthly renews automatically at {price} unless cancelled at least 24 hours before the month ends, in Settings, your name, Subscriptions.', { price: price('monthly') })
+                : t('One payment, charged to your Apple ID. Shared with your Apple family.')}
             {' '}{t('New phones get {n} days of Plus free.', { n: TRIAL_DAYS })}
           </T>
           <View style={styles.links}>
             <QuietButton label={t('Restore')} onPress={onRestore} testID="plus-restore" />
-            <QuietButton label={t('Terms')} onPress={() => Linking.openURL(TERMS_URL)} testID="plus-terms" />
+            <QuietButton label={t('Terms')} onPress={() => Linking.openURL(play ? PLAY_TERMS_URL : TERMS_URL)} testID="plus-terms" />
             <QuietButton label={t('Privacy')} onPress={() => Linking.openURL(PRIVACY_URL)} testID="plus-privacy" />
           </View>
         </View>

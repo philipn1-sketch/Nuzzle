@@ -5,8 +5,9 @@ export const APP_NAME = 'Nuzzle';
 export const SITE_URL = 'https://philipn1-sketch.github.io/Nuzzle';
 export const PRIVACY_URL = `${SITE_URL}/privacy`;
 export const SUPPORT_URL = `${SITE_URL}/support`;
-/** Apple's standard licence agreement, which covers Nuzzle's subscription terms. */
+/** The store's own terms, which cover Nuzzle's purchases: Apple's standard licence, or Google Play's terms. */
 export const TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+export const PLAY_TERMS_URL = 'https://play.google.com/about/play-terms/';
 
 /** Feeds shorter than this are treated as a mistap and not saved. */
 export const MIN_FEED_MS = 5_000;

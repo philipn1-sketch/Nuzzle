@@ -397,6 +397,12 @@ const zh: Dictionary = {
   "{time} after a feed starts.": "喂奶开始后 {time}。",
   "{time} nursing": "亲喂 {time}",
   "{time} since the last feed started": "距上次喂奶开始 {time}",
+  "Google Play couldn't finish that. Nothing was charged; please try again.": "Google Play 无法完成此操作。未收取任何费用；请重试。",
+  "No earlier purchase was found for this Google account.": "未找到此 Google 账号的先前购买记录。",
+  "Couldn't reach Google Play. Check the connection and try again.": "无法连接 Google Play。请检查网络连接后重试。",
+  "Opening Google Play": "正在打开 Google Play",
+  "Payment is charged to your Google Play account. Monthly renews automatically at {price} until you cancel it in Google Play, under Payments and subscriptions.": "费用将从你的 Google Play 账号扣除。月度订阅会以 {price} 自动续订，直到你在 Google Play 的“付款和订阅”中取消。",
+  "One payment, charged to your Google Play account.": "一次性付款，从你的 Google Play 账号扣除。",
 };
 
 export default zh;
