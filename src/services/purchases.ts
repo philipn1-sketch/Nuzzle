@@ -82,7 +82,10 @@ export async function buy(product: Product): Promise<BuyResult> {
     const bad = purchaseErrorListener((e) => finish(isUserCancelledError(e) ? 'cancelled' : 'failed'));
     const fail = (e: unknown) => finish(isUserCancelledError(e) ? 'cancelled' : 'failed');
     if (product === 'lifetime') {
-      requestPurchase({ request: { apple: { sku }, google: { skus: [sku] } }, type: 'in-app' }).catch(fail);
+      // Google Play needs the product looked up before it can sell it
+      fetchProducts({ skus: [sku], type: 'in-app' })
+        .then(() => requestPurchase({ request: { apple: { sku }, google: { skus: [sku] } }, type: 'in-app' }))
+        .catch(fail);
       return;
     }
     playOffers(sku)
@@ -97,8 +100,17 @@ export async function buy(product: Product): Promise<BuyResult> {
  */
 export async function owned(): Promise<Product | null> {
   if (!(await connect())) throw new Error('store unavailable');
-  const purchases = await getAvailablePurchases({ onlyIncludeActiveItemsIOS: true });
-  const ids = new Set((purchases ?? []).map((p) => p.productId));
+  const purchases = (await getAvailablePurchases({ onlyIncludeActiveItemsIOS: true })) ?? [];
+  // A payment still being processed (cash at a shop, a slow bank) doesn't unlock Plus yet.
+  const paid = purchases.filter((p) => p.purchaseState !== 'pending');
+  // Google Play refunds a purchase the app never confirms within 3 days, so confirm any that slipped
+  // through: one that finished while the app was closed, or whose first confirmation failed.
+  for (const p of paid) {
+    if (Platform.OS === 'android' && 'isAcknowledgedAndroid' in p && p.isAcknowledgedAndroid === false) {
+      finishTransaction({ purchase: p, isConsumable: false }).catch(() => {});
+    }
+  }
+  const ids = new Set(paid.map((p) => p.productId));
   if (ids.has(PRODUCT_IDS.lifetime)) return 'lifetime';
   if (ids.has(PRODUCT_IDS.monthly)) return 'monthly';
   return null;

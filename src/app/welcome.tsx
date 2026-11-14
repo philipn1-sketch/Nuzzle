@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { BackHandler, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { CalendarSheet } from '../components/CalendarSheet';
 import { Choice, PillButton, PrimaryButton, Screen, T, TopBar } from '../components/ui';
@@ -26,6 +26,15 @@ export default function Welcome() {
   const [step, setStep] = useState<Step>(1);
   const [calendar, setCalendar] = useState(false);
   const [plan, setPlan] = useState<'on' | 'off'>(planIsOn(baby.plan) ? 'on' : 'off');
+  // Android's back button steps back through the welcome, the same as the Back pill, instead of closing the app.
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (step === 1) return false;
+      setStep((step - 1) as Step);
+      return true;
+    });
+    return () => sub.remove();
+  }, [step]);
   const day = referenceFor(baby.birthday, now);
 
   const finish = () => {
