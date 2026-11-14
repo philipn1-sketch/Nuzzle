@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 import {
-  fetchProducts, finishTransaction, getAvailablePurchases, initConnection, isUserCancelledError, purchaseErrorListener,
+  ErrorCode, fetchProducts, finishTransaction, getAvailablePurchases, initConnection, isUserCancelledError, purchaseErrorListener,
   purchaseUpdatedListener, requestPurchase, restorePurchases, type Purchase,
 } from 'expo-iap';
 
@@ -10,7 +10,7 @@ import {
  * have Family Sharing on, so one purchase covers everyone in the same Apple family.
  */
 export type Product = 'monthly' | 'lifetime';
-export type BuyResult = 'bought' | 'pending' | 'cancelled' | 'failed';
+export type BuyResult = 'bought' | 'pending' | 'owned' | 'cancelled' | 'failed';
 
 export const PRODUCT_IDS: Record<Product, string> = Platform.OS === 'android'
   ? { monthly: 'plus_monthly', lifetime: 'plus_lifetime' }
@@ -53,7 +53,9 @@ async function playOffers(sku: string): Promise<{ sku: string; offerToken: strin
   if (Platform.OS !== 'android') return [];
   const products = await fetchProducts({ skus: [sku], type: 'subs' });
   const offers = (products ?? []).flatMap((p) => ('subscriptionOffers' in p ? p.subscriptionOffers ?? [] : []));
-  const offerToken = offers.find((o) => o.offerTokenAndroid)?.offerTokenAndroid;
+  // The base plan itself (an offer with no id of its own), never a trial or intro offer added later
+  const base = offers.find((o) => o.offerTokenAndroid && (!o.id || o.id === o.basePlanIdAndroid));
+  const offerToken = (base ?? offers.find((o) => o.offerTokenAndroid))?.offerTokenAndroid;
   if (!offerToken) throw new Error('no subscription offer');
   return [{ sku, offerToken }];
 }
@@ -73,13 +75,17 @@ export async function buy(product: Product): Promise<BuyResult> {
     };
     const ok = purchaseUpdatedListener((p: Purchase) => {
       if (p.productId !== sku) return;
-      // Ask to Buy: a parent has to approve it first; it arrives later and is picked up on the next launch
-      if (p.purchaseState === 'pending') return finish('pending');
+      // Ask to Buy on iPhone, or a slow payment on Google Play: it arrives later and is picked up on the next launch.
+      // On Google Play only a purchase that has gone through unlocks Plus.
+      if (p.purchaseState === 'pending' || (Platform.OS === 'android' && p.purchaseState !== 'purchased')) return finish('pending');
       finishTransaction({ purchase: p, isConsumable: false }).catch(() => {});
       finish('bought');
     });
-    const bad = purchaseErrorListener((e) => finish(isUserCancelledError(e) ? 'cancelled' : 'failed'));
-    const fail = (e: unknown) => finish(isUserCancelledError(e) ? 'cancelled' : 'failed');
+    // Already bought on this account (a reinstall, or before the launch check ran): the screen restores it instead.
+    const outcome = (e: unknown): BuyResult =>
+      isUserCancelledError(e) ? 'cancelled' : (e as { code?: unknown } | null)?.code === ErrorCode.AlreadyOwned ? 'owned' : 'failed';
+    const bad = purchaseErrorListener((e) => finish(outcome(e)));
+    const fail = (e: unknown) => finish(outcome(e));
     if (product === 'lifetime') {
       // Google Play needs the product looked up before it can sell it
       fetchProducts({ skus: [sku], type: 'in-app' })

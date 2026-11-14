@@ -397,6 +397,7 @@ const ko: Dictionary = {
   "{time} nursing": "모유 {time}",
   "{time} since the last feed started": "지난 수유 시작부터 {time}",
   "Google Play couldn't finish that. Nothing was charged; please try again.": "Google Play에서 완료하지 못했습니다. 요금은 청구되지 않았습니다. 다시 시도해 주세요.",
+  "Payment pending. Nuzzle Plus turns on as soon as Google Play confirms it.": "결제 대기 중이에요. Google Play에서 확인되면 바로 Nuzzle Plus가 켜져요.",
   "No earlier purchase was found for this Google account.": "이 Google 계정으로 이전에 구매한 내역이 없습니다.",
   "Couldn't reach Google Play. Check the connection and try again.": "Google Play에 연결할 수 없습니다. 연결을 확인하고 다시 시도해 주세요.",
   "Opening Google Play": "Google Play 여는 중",

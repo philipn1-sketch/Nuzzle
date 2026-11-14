@@ -398,6 +398,7 @@ const zh: Dictionary = {
   "{time} nursing": "亲喂 {time}",
   "{time} since the last feed started": "距上次喂奶开始 {time}",
   "Google Play couldn't finish that. Nothing was charged; please try again.": "Google Play 无法完成此操作。未收取任何费用；请重试。",
+  "Payment pending. Nuzzle Plus turns on as soon as Google Play confirms it.": "付款处理中。Google Play 确认后 Nuzzle Plus 会立即开启。",
   "No earlier purchase was found for this Google account.": "未找到此 Google 账号的先前购买记录。",
   "Couldn't reach Google Play. Check the connection and try again.": "无法连接 Google Play。请检查网络连接后重试。",
   "Opening Google Play": "正在打开 Google Play",

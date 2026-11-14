@@ -1,6 +1,6 @@
 import { DateTimePicker, Host } from '@expo/ui/jetpack-compose';
 import { useState } from 'react';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { usePalette } from '../state/theme';
 import { radius, space, type } from '../theme';
@@ -42,6 +42,8 @@ export function CalendarSheet({
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onCancel} onShow={() => setPicked(value)}>
       <Pressable style={styles.shade} onPress={onCancel} accessibilityLabel={t('Close the calendar')} />
       <View style={[styles.sheet, { backgroundColor: p.surface }]}>
+        {/* The Material calendar is tall; on a short phone the sheet scrolls so Done and Cancel stay reachable. */}
+        <ScrollView contentContainerStyle={styles.content} bounces={false}>
         <T style={[type.title, { textAlign: 'center' }]} accessibilityRole="header">{title}</T>
         {visible && (
           <Host matchContents={{ vertical: true }} style={{ alignSelf: 'stretch' }}>
@@ -59,6 +61,7 @@ export function CalendarSheet({
         )}
         <PrimaryButton label={t('Done')} onPress={() => onDone(picked)} testID="calendar-done" />
         <QuietButton label={t('Cancel')} onPress={onCancel} />
+        </ScrollView>
       </View>
     </Modal>
   );
@@ -66,5 +69,6 @@ export function CalendarSheet({
 
 const styles = StyleSheet.create({
   shade: { flex: 1, backgroundColor: '#00000066' },
-  sheet: { borderTopLeftRadius: radius.card, borderTopRightRadius: radius.card, padding: space.xl, paddingBottom: space.xxl, gap: space.m },
+  sheet: { maxHeight: '90%', borderTopLeftRadius: radius.card, borderTopRightRadius: radius.card, padding: space.xl, paddingBottom: space.xxl },
+  content: { gap: space.m },
 });

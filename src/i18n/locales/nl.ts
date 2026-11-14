@@ -397,6 +397,7 @@ const nl: Dictionary = {
   "{time} nursing": "{time} aangelegd",
   "{time} since the last feed started": "{time} sinds het begin van de laatste voeding",
   "Google Play couldn't finish that. Nothing was charged; please try again.": "Google Play kon dat niet afronden. Er is niets afgeschreven; probeer het opnieuw.",
+  "Payment pending. Nuzzle Plus turns on as soon as Google Play confirms it.": "Betaling in behandeling. Nuzzle Plus gaat aan zodra Google Play die bevestigt.",
   "No earlier purchase was found for this Google account.": "Er is geen eerdere aankoop gevonden voor dit Google-account.",
   "Couldn't reach Google Play. Check the connection and try again.": "Google Play is niet bereikbaar. Controleer de verbinding en probeer het opnieuw.",
   "Opening Google Play": "Google Play wordt geopend",

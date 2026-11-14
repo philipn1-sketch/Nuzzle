@@ -398,6 +398,7 @@ const pt: Dictionary = {
   "{time} nursing": "{time} de amamentação",
   "{time} since the last feed started": "{time} desde o início da última mamada",
   "Google Play couldn't finish that. Nothing was charged; please try again.": "O Google Play não conseguiu concluir. Nada foi cobrado; tente novamente.",
+  "Payment pending. Nuzzle Plus turns on as soon as Google Play confirms it.": "Pagamento pendente. O Nuzzle Plus é ativado assim que o Google Play confirmar.",
   "No earlier purchase was found for this Google account.": "Nenhuma compra anterior foi encontrada para esta conta do Google.",
   "Couldn't reach Google Play. Check the connection and try again.": "Não foi possível acessar o Google Play. Verifique a conexão e tente novamente.",
   "Opening Google Play": "Abrindo o Google Play",

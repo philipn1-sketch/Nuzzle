@@ -397,6 +397,7 @@ const ja: Dictionary = {
   "{time} nursing": "母乳 {time}",
   "{time} since the last feed started": "前回の授乳開始から{time}",
   "Google Play couldn't finish that. Nothing was charged; please try again.": "Google Play で処理を完了できませんでした。請求は発生していません。もう一度お試しください。",
+  "Payment pending. Nuzzle Plus turns on as soon as Google Play confirms it.": "支払いを処理中です。Google Play で確認されるとすぐに Nuzzle Plus がオンになります。",
   "No earlier purchase was found for this Google account.": "この Google アカウントでの以前の購入は見つかりませんでした。",
   "Couldn't reach Google Play. Check the connection and try again.": "Google Play に接続できません。接続を確認して、もう一度お試しください。",
   "Opening Google Play": "Google Play を開いています",

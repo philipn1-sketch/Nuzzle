@@ -44,7 +44,9 @@ export default function Plus() {
     if (r === 'bought') {
       unlock(product);
       router.back();
-    } else if (r === 'pending') setMessage(t('Waiting for approval. Nuzzle Plus turns on as soon as it is approved.'));
+    } else if (r === 'owned') await onRestore();
+    else if (r === 'pending')
+      setMessage(play ? t('Payment pending. Nuzzle Plus turns on as soon as Google Play confirms it.') : t('Waiting for approval. Nuzzle Plus turns on as soon as it is approved.'));
     else if (r === 'failed')
       setMessage(play ? t("Google Play couldn't finish that. Nothing was charged; please try again.") : t("The App Store couldn't finish that. Nothing was charged; please try again."));
   };
