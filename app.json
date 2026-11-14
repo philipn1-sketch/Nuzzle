@@ -20,7 +20,7 @@
       }
     },
     "android": {
-      "package": "com.philipnader.nuzzle",
+      "package": "au.com.quickquote.nuzzle",
       "adaptiveIcon": {
         "backgroundColor": "#1A1221",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -94,7 +94,14 @@
       "@bacons/apple-targets",
       "./plugins/with-nuzzle-intents",
       "./plugins/with-play-upload-key",
-      ["expo-iap", { "android": { "store": "play" } }],
+      [
+        "expo-iap",
+        {
+          "android": {
+            "store": "play"
+          }
+        }
+      ],
       [
         "expo-localization",
         {

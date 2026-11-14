@@ -12,10 +12,9 @@ import {
 export type Product = 'monthly' | 'lifetime';
 export type BuyResult = 'bought' | 'pending' | 'cancelled' | 'failed';
 
-export const PRODUCT_IDS: Record<Product, string> = {
-  monthly: 'com.philipnader.nuzzle.plus.monthly',
-  lifetime: 'com.philipnader.nuzzle.plus.lifetime',
-};
+export const PRODUCT_IDS: Record<Product, string> = Platform.OS === 'android'
+  ? { monthly: 'plus_monthly', lifetime: 'plus_lifetime' }
+  : { monthly: 'com.philipnader.nuzzle.plus.monthly', lifetime: 'com.philipnader.nuzzle.plus.lifetime' };
 const productFor = (id: string): Product | null => (id === PRODUCT_IDS.lifetime ? 'lifetime' : id === PRODUCT_IDS.monthly ? 'monthly' : null);
 
 let connecting: Promise<boolean> | null = null;

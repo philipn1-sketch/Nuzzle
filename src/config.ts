@@ -2,7 +2,7 @@
 export const APP_NAME = 'Nuzzle';
 
 /** Nuzzle's own web pages, linked from the paywall, Settings and the App Store listing. */
-export const SITE_URL = 'https://philipn1-sketch.github.io/Nuzzle';
+export const SITE_URL = 'https://quickquote-apps.web.app/nuzzle';
 export const PRIVACY_URL = `${SITE_URL}/privacy`;
 export const SUPPORT_URL = `${SITE_URL}/support`;
 /** The store's own terms, which cover Nuzzle's purchases: Apple's standard licence, or Google Play's terms. */

@@ -6,7 +6,7 @@ is iPhone only), and purchases go through Google Play.
 
 ## App details
 
-- Package name: `com.philipnader.nuzzle` (permanent once the first build is uploaded)
+- Package name: `au.com.quickquote.nuzzle` (permanent once the first build is uploaded)
 - Default language: English (United States)
 - App, free, Health and Fitness
 
@@ -45,14 +45,14 @@ Nuzzle is a record keeping tool, not medical advice. If you're worried about fee
 
 Payment is charged to your Google Play account. The monthly plan renews automatically until you cancel it in Google Play, under Payments and subscriptions.
 
-Privacy Policy: https://philipn1-sketch.github.io/Nuzzle/privacy
+Privacy Policy: https://quickquote-apps.web.app/nuzzle/privacy
 
 ## Category and contact
 
 - Category: Health and Fitness
 - Email: admin@quick-quote.com.au
-- Website: https://philipn1-sketch.github.io/Nuzzle/
-- Privacy policy: https://philipn1-sketch.github.io/Nuzzle/privacy
+- Website: https://quickquote-apps.web.app/nuzzle/
+- Privacy policy: https://quickquote-apps.web.app/nuzzle/privacy
 
 ## Products (Play Console, Monetize)
 
@@ -60,8 +60,8 @@ The app asks for exactly these IDs.
 
 | Type | Product ID | Base plan | Price |
 | --- | --- | --- | --- |
-| Subscription | `com.philipnader.nuzzle.plus.monthly` | `monthly`, monthly, auto renewing | A$1.99 |
-| One-time product | `com.philipnader.nuzzle.plus.lifetime` | | A$9.99 |
+| Subscription | `plus_monthly` | `monthly`, monthly, auto renewing | A$1.99 |
+| One-time product | `plus_lifetime` | | A$9.99 |
 
 No store free trial: the free week of Plus is given by the app itself.
 
