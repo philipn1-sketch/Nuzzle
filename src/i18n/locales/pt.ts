@@ -195,6 +195,7 @@ const pt: Dictionary = {
   "Notifications are off for {app} in your phone settings.": "As notificações do {app} estão desativadas nos ajustes do celular.",
   "Now": "Agora",
   "Nuzzle Plus": "Nuzzle Plus",
+  "Rate {app}": "Avaliar o {app}",
   "Nuzzle Plus is back on this phone.": "O Nuzzle Plus voltou para este celular.",
   "Nuzzle Plus is free on this phone, as a thank you for being here first.": "O Nuzzle Plus é grátis neste celular, como agradecimento por estar aqui desde o início.",
   "Off": "Não",

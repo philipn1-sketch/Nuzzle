@@ -195,6 +195,7 @@ const zh: Dictionary = {
   "Notifications are off for {app} in your phone settings.": "手机设置中已关闭 {app} 的通知。",
   "Now": "现在",
   "Nuzzle Plus": "Nuzzle Plus",
+  "Rate {app}": "评价 {app}",
   "Nuzzle Plus is back on this phone.": "Nuzzle Plus 已在这部手机上恢复。",
   "Nuzzle Plus is free on this phone, as a thank you for being here first.": "感谢你从一开始就使用，这部手机可免费使用 Nuzzle Plus。",
   "Off": "关",

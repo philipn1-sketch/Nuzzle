@@ -132,6 +132,9 @@ export interface Settings {
   codeSaved?: boolean;
   /** The first launch questions were answered or skipped. */
   onboarded?: boolean;
+  /** The highest logged count this phone asked for a rating at, and when it last asked. */
+  reviewMilestone?: number;
+  reviewLastAsk?: number;
   remindersOn: boolean;
   intervalMin: number;
   theme: ThemeChoice;

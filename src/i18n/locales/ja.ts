@@ -194,6 +194,7 @@ const ja: Dictionary = {
   "Notifications are off for {app} in your phone settings.": "スマホの設定で{app}の通知がオフになっています。",
   "Now": "今",
   "Nuzzle Plus": "Nuzzle Plus",
+  "Rate {app}": "{app}を評価",
   "Nuzzle Plus is back on this phone.": "このスマホでNuzzle Plusが復元されました。",
   "Nuzzle Plus is free on this phone, as a thank you for being here first.": "最初から使ってくださったお礼に、このスマホではNuzzle Plusが無料です。",
   "Off": "オフ",

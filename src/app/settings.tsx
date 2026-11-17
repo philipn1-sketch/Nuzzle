@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { useState } from 'react';
 import { router } from 'expo-router';
-import { Linking, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { CalendarSheet } from '../components/CalendarSheet';
 import { Stepper } from '../components/Stepper';
@@ -14,6 +14,7 @@ import { trialDaysLeft } from '../core/plus';
 import type { ThemeChoice } from '../core/types';
 import { hasData, useApp } from '../state/AppState';
 import { usePalette } from '../state/theme';
+import { openStoreForReview } from '../services/review';
 import { space, TAP, type } from '../theme';
 import { t, tn } from '../i18n';
 
@@ -140,6 +141,12 @@ export default function SettingsScreen() {
           />
           <LinkRow label={t('Another baby')} value={t('Add')} testID="add-baby" onPress={plus ? addBaby : () => router.push('/plus?feature=babies')} />
         </Card>
+
+        {Platform.OS !== 'web' && (
+          <Card style={{ gap: space.xs }}>
+            <LinkRow label={t('Rate {app}', { app: APP_NAME })} value="★" testID="rate" onPress={() => openStoreForReview().catch(() => {})} />
+          </Card>
+        )}
 
         <T tone="muted" style={[type.small, { textAlign: 'center', marginTop: space.l }]}>
           {APP_NAME} {Constants.expoConfig?.version ?? ''}

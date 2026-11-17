@@ -10,6 +10,7 @@ import { planIsOn, referenceById, referenceFor } from '../core/plan';
 import { hasPlus, trialEndsAt } from '../core/plus';
 import { amount, mins, sideWord, timeOf } from '../core/format';
 import { activeBaby, babyName, feedsOf, nextFeedAt, planReminder } from '../core/reminder';
+import { loggedCount, reviewMilestone } from '../core/review';
 import { migrateSettings } from '../core/settings';
 import type { Baby, Entry, Feed, Nappy, Settings, Side } from '../core/types';
 import { checkEntry, entriesOf, nappyTitle, runningSleep, sleepMs, startSleep as newSleep, wakeUp, type EntryProblem } from '../core/entries';
@@ -23,6 +24,7 @@ import { syncAvailable, syncWithServer } from '../services/sync';
 import { tick } from '../services/haptics';
 import * as notify from '../services/notify';
 import { owned } from '../services/purchases';
+import { askForReview } from '../services/review';
 import { t } from '../i18n';
 
 export interface SnackAction {
@@ -187,6 +189,23 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }, []);
   const hideSnack = useCallback(() => setSnack(null), []);
 
+  // Right after something is logged: at a milestone, ask the store for a rating once the saved
+  // message has settled, and only while Nuzzle is still on screen.
+  const maybeAskForReview = useCallback(() => {
+    const now = Date.now();
+    const milestone = reviewMilestone(settingsRef.current, loggedCount(allRef.current, allEntriesRef.current), now, settingsRef.current.onboarded === true);
+    if (milestone === null) return;
+    setTimeout(() => {
+      if (RNAppState.currentState !== 'active') return;
+      setSettings((s) => {
+        const next = { ...s, reviewMilestone: milestone, reviewLastAsk: now };
+        db.putSettings(next);
+        return next;
+      });
+      askForReview().catch(() => {});
+    }, 1500);
+  }, []);
+
   useEffect(() => {
     notify.setUpNotifications().catch(() => {});
     const sub = RNAppState.addEventListener('change', (s) => {
@@ -299,8 +318,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       { label: t('Undo'), onPress: () => commit([before]) },
       { label: t('Edit'), onPress: () => router.push(`/feed/${saved.id}`) },
     ]);
+    maybeAskForReview();
     return saved;
-  }, [commit, showSnack]);
+  }, [commit, showSnack, maybeAskForReview]);
 
   const discard = useCallback(() => {
     const before = activeFeed(feedsRef.current);
@@ -334,9 +354,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       if (original) showSnack(`${feed.bottle ? t('Bottle updated.') : t('Feed updated.')}${moved}`);
       else if (feed.bottle) showSnack(t('Bottle added. {amount}.', { amount: amount(feed.bottle.amountMl, settings.units) }));
       else showSnack(`${t('Feed added. Ended on the {side}.', { side: sideWord(endSide(feed)) })}${moved}`);
+      if (!original) maybeAskForReview();
       return null;
     },
-    [commit, showSnack, settings.units],
+    [commit, showSnack, settings.units, maybeAskForReview],
   );
 
   const remove = useCallback(
@@ -455,9 +476,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         ? { nappy: t('Nappy updated.'), pump: t('Pumping updated.'), growth: t('Measurement updated.'), sleep: t('Sleep updated.') }
         : { nappy: t('Nappy saved.'), pump: t('Pumping saved.'), growth: t('Measurement saved.'), sleep: t('Sleep saved.') };
       showSnack(words[e.kind]);
+      if (!existed) maybeAskForReview();
       return null;
     },
-    [commitEntries, showSnack],
+    [commitEntries, showSnack, maybeAskForReview],
   );
 
   const removeEntry = useCallback(
