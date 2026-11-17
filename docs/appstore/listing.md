@@ -6,9 +6,9 @@ name and subtitle 30 characters, promotional text 170, keywords 100 (commas, no 
 
 Shared by every language:
 
-* **Support URL:** https://philipn1-sketch.github.io/Nuzzle/support
-* **Privacy Policy URL:** https://philipn1-sketch.github.io/Nuzzle/privacy
-* **Marketing URL:** https://philipn1-sketch.github.io/Nuzzle/
+* **Support URL:** https://quickquote-apps.web.app/nuzzle/support
+* **Privacy Policy URL:** https://quickquote-apps.web.app/nuzzle/privacy
+* **Marketing URL:** https://quickquote-apps.web.app/nuzzle/
 * **Category:** Health & Fitness (secondary: Lifestyle)
 * **Age rating:** 4+ (no objectionable content)
 * **Copyright:** 2026 QuickQuote Group
@@ -54,7 +54,10 @@ Everything you log stays on your phone. Nothing leaves it unless you turn on bac
 
 Nuzzle is a record keeping tool, not medical advice. If you're worried about feeding, weight or nappies, talk to your child health nurse, midwife or doctor.
 
-Payment is charged to your Apple ID. The monthly plan renews automatically unless cancelled at least 24 hours before the end of the month, in Settings, your name, Subscriptions. Terms of use: Apple's standard licence agreement.
+Payment is charged to your Apple ID. The monthly plan renews automatically unless cancelled at least 24 hours before the end of the month, in Settings, your name, Subscriptions.
+
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://quickquote-apps.web.app/nuzzle/privacy
 
 ---
 
