@@ -10,7 +10,7 @@ import { APP_NAME, REMINDER_MAX_MIN, REMINDER_MIN_MIN, REMINDER_STEP_MIN } from 
 import { dayStartOf } from '../core/feeds';
 import { span, spanWords } from '../core/format';
 import { planIsOn } from '../core/plan';
-import { trialDaysLeft } from '../core/plus';
+import { PLUS_FREE_FOR_EVERYONE, trialDaysLeft } from '../core/plus';
 import type { ThemeChoice } from '../core/types';
 import { hasData, useApp } from '../state/AppState';
 import { usePalette } from '../state/theme';
@@ -133,12 +133,15 @@ export default function SettingsScreen() {
           />
           <LinkRow label={t('Backup and sharing')} value={sync.code ? t('On') : t('Off')} testID="open-sharing" onPress={() => router.push('/sharing')} />
           <LinkRow label={t('Daily plan')} value={planOn ? t('On') : t('Off')} testID="open-plan" onPress={() => router.push('/plan')} />
-          <LinkRow
-            label={t('Nuzzle Plus')}
-            value={settings.plus?.owned ? t('On') : plus ? tn('{n} day free', '{n} days free', trialDaysLeft(settings, now)) : t('Off')}
-            testID="open-plus"
-            onPress={() => router.push('/plus')}
-          />
+          {/* nothing to sell while every feature is free */}
+          {!PLUS_FREE_FOR_EVERYONE && (
+            <LinkRow
+              label={t('Nuzzle Plus')}
+              value={settings.plus?.owned ? t('On') : plus ? tn('{n} day free', '{n} days free', trialDaysLeft(settings, now)) : t('Off')}
+              testID="open-plus"
+              onPress={() => router.push('/plus')}
+            />
+          )}
           <LinkRow label={t('Another baby')} value={t('Add')} testID="add-baby" onPress={plus ? addBaby : () => router.push('/plus?feature=babies')} />
         </Card>
 

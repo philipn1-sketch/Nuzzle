@@ -15,6 +15,12 @@ export const PLUS_FEATURES: { id: PlusFeature; title: string; line: string }[] =
   { id: 'babies', title: tk('More than one baby'), line: tk('Twins, or a little one on the way.') },
 ];
 
+/**
+ * While true, every Plus feature is free for everyone and nothing is sold. Turning it off brings back
+ * the free week and the paywall; anyone who bought Plus keeps it either way.
+ */
+export const PLUS_FREE_FOR_EVERYONE = true;
+
 export const TRIAL_DAYS = 7;
 const DAY = 86_400_000;
 
@@ -32,11 +38,14 @@ export const trialEndsAt = (s: Settings): number | null => (s.plus?.trialStarted
 
 export const ownsPlus = (s: Settings): boolean => s.plus?.owned !== undefined;
 
-export function hasPlus(s: Settings, now: number): boolean {
+/** Plus as it works when it is sold: bought, given, or within the free week. */
+export function paidPlus(s: Settings, now: number): boolean {
   if (ownsPlus(s)) return true;
   const end = trialEndsAt(s);
   return end !== null && now < end;
 }
+
+export const hasPlus = (s: Settings, now: number): boolean => PLUS_FREE_FOR_EVERYONE || paidPlus(s, now);
 
 /** Whole days left in the free week, rounded up; 0 once it is over or when she owns Plus. */
 export function trialDaysLeft(s: Settings, now: number): number {

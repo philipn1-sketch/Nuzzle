@@ -7,7 +7,7 @@ import {
   type DraftProblem, type FeedDraft,
 } from '../core/feeds';
 import { planIsOn, referenceById, referenceFor } from '../core/plan';
-import { hasPlus, trialEndsAt } from '../core/plus';
+import { PLUS_FREE_FOR_EVERYONE, hasPlus, trialEndsAt } from '../core/plus';
 import { amount, mins, sideWord, timeOf } from '../core/format';
 import { activeBaby, babyName, feedsOf, nextFeedAt, planReminder } from '../core/reminder';
 import { loggedCount, reviewMilestone } from '../core/review';
@@ -246,7 +246,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     const shown = props(baby);
     const others = settings.babies.filter((b) => b.id !== baby.id).map((b) => ({ ...props(b), babyId: b.id }));
     // the home screen widget is part of Nuzzle Plus; in the free week it locks itself when the week ends
-    const trialEnd = settings.plus?.owned ? null : trialEndsAt(settings);
+    const trialEnd = settings.plus?.owned || PLUS_FREE_FOR_EVERYONE ? null : trialEndsAt(settings);
     glance.updateWidget({ babies: [{ ...shown, babyId: baby.id }, ...others], locked: !plusNow, words: widgetWords() }, plusNow && trialEnd !== null ? trialEnd : null);
     glance.offerBabies(settings.babies);
     // the same numbers go to the Watch and to Siri
