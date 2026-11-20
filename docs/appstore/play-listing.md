@@ -30,20 +30,18 @@ FREE, ALWAYS
 • Full history, edit or delete anything, with undo
 • Night and Day looks, large text and screen reader support
 
-NUZZLE PLUS
+ALSO FREE, FOR NOW
 • Share feeds with a second phone, with an online backup. No account needed.
 • A gentle daily plan for your baby's age, with the next feed and reminder taken from it
 • Week charts and a one page PDF summary to show your nurse or doctor
 • More than one baby
 
-Every new phone gets a free week of Plus. After that, Plus is a monthly subscription or a single purchase for life, priced in your local currency.
+Everything above is free for now, with nothing to buy.
 
 PRIVATE BY DESIGN
 Everything you log stays on your phone. Nothing leaves it unless you turn on backup and sharing yourself. No accounts, no ads, no tracking.
 
 Nuzzle is a record keeping tool, not medical advice. If you're worried about feeding, weight or nappies, talk to your child health nurse, midwife or doctor.
-
-Payment is charged to your Google Play account. The monthly plan renews automatically until you cancel it in Google Play, under Payments and subscriptions.
 
 Privacy Policy: https://quickquote-apps.web.app/nuzzle/privacy
 

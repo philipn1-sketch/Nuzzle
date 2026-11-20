@@ -4,6 +4,8 @@ Everything to paste into App Store Connect, in each language Nuzzle supports. Li
 name and subtitle 30 characters, promotional text 170, keywords 100 (commas, no spaces), description 4000.
 `node scripts/check-listing.js` checks the limits.
 
+While every Plus feature is free (`PLUS_FREE_FOR_EVERYONE` in `src/core/plus.ts`), version 1.1.1 says so: the Plus heading becomes "also free, for now", the price line says everything is free, and the payment paragraph is left out. That was applied to all 12 listing languages in App Store Connect; only the English below is updated here.
+
 Shared by every language:
 
 * **Support URL:** https://quickquote-apps.web.app/nuzzle/support
@@ -40,21 +42,19 @@ FREE, ALWAYS
 • Apple Watch app and Siri shortcuts
 • Night and Day looks, large text and VoiceOver support
 
-NUZZLE PLUS
+ALSO FREE, FOR NOW
 • Share feeds with a second phone, with an online backup. No account needed.
 • A gentle daily plan for your baby's age, with the next feed and reminder taken from it
 • Home screen widget
 • Week charts and a one page PDF summary to show your nurse or doctor
 • More than one baby
 
-Every new phone gets a free week of Plus. After that, Plus is A$1.99 a month or A$9.99 once for life (or the same in your local currency), shared with your Apple family.
+Everything above is free for now, with nothing to buy.
 
 PRIVATE BY DESIGN
 Everything you log stays on your phone. Nothing leaves it unless you turn on backup and sharing yourself. No accounts, no ads, no tracking.
 
 Nuzzle is a record keeping tool, not medical advice. If you're worried about feeding, weight or nappies, talk to your child health nurse, midwife or doctor.
-
-Payment is charged to your Apple ID. The monthly plan renews automatically unless cancelled at least 24 hours before the end of the month, in Settings, your name, Subscriptions.
 
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://quickquote-apps.web.app/nuzzle/privacy
