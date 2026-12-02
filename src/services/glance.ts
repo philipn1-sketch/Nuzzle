@@ -62,20 +62,43 @@ async function sync(props: ActivityProps | null, staleAt?: number): Promise<bool
     const running = FeedActivity.getInstances();
     if (!props) {
       await Promise.all(running.map((a) => a.end('immediate')));
+      if (started && Date.now() - started.at < STILL_STARTING_MS) await started.activity.end('immediate');
+      started = null;
       shown = false;
       return false;
     }
-    const [first, ...extra] = running;
-    await Promise.all(extra.map((a) => a.end('immediate')));
+    // keep the one this app started last, so a spare is the one that goes
+    const keep = running.find((a) => a.getId() === started?.id) ?? running[0];
+    await Promise.all(running.filter((a) => a !== keep).map((a) => a.end('immediate')));
     const stale = staleAt ? new Date(staleAt) : undefined;
-    if (first) await first.update(props, stale);
-    else FeedActivity.start(props, 'nuzzle://', stale);
+    if (keep) await keep.update(props, stale);
+    else if (started && Date.now() - started.at < STILL_STARTING_MS) await started.activity.update(props, stale);
+    else {
+      const activity = FeedActivity.start(props, 'nuzzle://', stale);
+      started = { activity, id: activity.getId(), at: Date.now() };
+    }
     shown = true;
   } catch {
     lastActivity = '';
-    shown = false;
+    shown = timerShowing();
   }
   return shown;
+}
+
+/**
+ * The timer this app started last. Right after it starts, iPhone can take a moment before it lists it,
+ * and starting another in that moment put two timers on the lock screen.
+ */
+let started: { activity: ReturnType<typeof FeedActivity.start>; id: string; at: number } | null = null;
+const STILL_STARTING_MS = 15_000;
+
+/** Whether a timer is on the lock screen, so the plain notice never shows next to one. */
+function timerShowing(): boolean {
+  try {
+    return FeedActivity.getInstances().length > 0;
+  } catch {
+    return false;
+  }
 }
 
 /** Forget what was last sent, so the next update goes through: used when the app comes back to the front. */

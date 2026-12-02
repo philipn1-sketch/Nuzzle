@@ -64,11 +64,16 @@ final class WatchBridge: NSObject, WCSessionDelegate {
     WCSession.default.activate()
   }
 
-  func send(_ json: String) {
-    guard WCSession.isSupported(), json != lastSent else { return }
+  /// Called from the app and from the Watch session's own queue, so `lastSent` is only touched under the lock.
+  func send(_ json: String, force: Bool = false) {
+    guard WCSession.isSupported() else { return }
     let session = WCSession.default
     guard session.activationState == .activated, session.isPaired, session.isWatchAppInstalled else { return }
-    lastSent = json
+    lock.lock()
+    let same = !force && json == lastSent
+    if !same { lastSent = json }
+    lock.unlock()
+    if same { return }
     try? session.updateApplicationContext(["glance": json])
   }
 
@@ -94,8 +99,7 @@ final class WatchBridge: NSObject, WCSessionDelegate {
 
   func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
     if let json = UserDefaults(suiteName: nuzzleGroup)?.string(forKey: glanceKey) {
-      lastSent = ""
-      send(json)
+      send(json, force: true)
     }
   }
 

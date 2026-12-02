@@ -194,6 +194,8 @@ const nl: Dictionary = {
   "Notifications are off for {app} in your phone settings.": "Meldingen voor {app} staan uit in de instellingen van je telefoon.",
   "Now": "Nu",
   "Nuzzle Plus": "Nuzzle Plus",
+  "Something went wrong. Your feeds are safe.": "Er ging iets mis. Je voedingen zijn veilig bewaard.",
+  "Try again": "Opnieuw proberen",
   "Rate {app}": "{app} beoordelen",
   "Nuzzle Plus is back on this phone.": "Nuzzle Plus staat weer op deze telefoon.",
   "Nuzzle Plus is free on this phone, as a thank you for being here first.": "Nuzzle Plus is gratis op deze telefoon, als dank dat je er vanaf het begin bij was.",

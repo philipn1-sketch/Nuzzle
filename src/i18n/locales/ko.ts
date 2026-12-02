@@ -194,6 +194,8 @@ const ko: Dictionary = {
   "Notifications are off for {app} in your phone settings.": "휴대폰 설정에서 {app} 알림이 꺼져 있어요.",
   "Now": "지금",
   "Nuzzle Plus": "Nuzzle Plus",
+  "Something went wrong. Your feeds are safe.": "문제가 발생했습니다. 수유 기록은 안전하게 저장되어 있습니다.",
+  "Try again": "다시 시도",
   "Rate {app}": "{app} 평가하기",
   "Nuzzle Plus is back on this phone.": "이 휴대폰에서 Nuzzle Plus가 복원되었어요.",
   "Nuzzle Plus is free on this phone, as a thank you for being here first.": "처음부터 함께해 주신 감사의 뜻으로, 이 휴대폰에서는 Nuzzle Plus가 무료예요.",

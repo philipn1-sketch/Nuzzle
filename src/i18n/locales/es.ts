@@ -194,6 +194,8 @@ const es: Dictionary = {
   "Notifications are off for {app} in your phone settings.": "Las notificaciones de {app} están desactivadas en los ajustes del teléfono.",
   "Now": "Ahora",
   "Nuzzle Plus": "Nuzzle Plus",
+  "Something went wrong. Your feeds are safe.": "Algo salió mal. Tus tomas están guardadas.",
+  "Try again": "Reintentar",
   "Rate {app}": "Valorar {app}",
   "Nuzzle Plus is back on this phone.": "Nuzzle Plus vuelve a estar en este teléfono.",
   "Nuzzle Plus is free on this phone, as a thank you for being here first.": "Nuzzle Plus es gratis en este teléfono, como agradecimiento por estar desde el principio.",

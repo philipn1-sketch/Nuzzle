@@ -250,7 +250,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     glance.updateWidget({ babies: [{ ...shown, babyId: baby.id }, ...others], locked: !plusNow, words: widgetWords() }, plusNow && trialEnd !== null ? trialEnd : null);
     glance.offerBabies(settings.babies);
     // the same numbers go to the Watch and to Siri
-    nuzzleNative.setGlance(JSON.stringify({ ...shown, words: { ...watchWords(), startLine: shown.startLine ?? '' } }));
+    try {
+      nuzzleNative.setGlance(JSON.stringify({ ...shown, words: { ...watchWords(), startLine: shown.startLine ?? '' } }));
+    } catch {
+      // the Watch and Siri just keep the last numbers they had
+    }
     const timing = [baby, ...settings.babies]
       .map((b) => ({ b, a: activeFeed(feedsOf(allFeeds, settings, b.id)) }))
       .find((x) => x.a !== null);
