@@ -1,3 +1,5 @@
+// first, so an error nobody caught can't close the app
+import '../services/crashGuard';
 import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
@@ -39,12 +41,6 @@ function Themed() {
 
 loadFonts();
 
-// A mistake in a button's handler would otherwise close the app. The feeds are already saved, so keep
-// going instead; mistakes while drawing a screen go to the ErrorBoundary below.
-const errorUtils = (globalThis as { ErrorUtils?: { setGlobalHandler(h: (e: unknown, fatal?: boolean) => void): void } }).ErrorUtils;
-if (errorUtils && !__DEV__) {
-  errorUtils.setGlobalHandler((e) => console.error(e));
-}
 
 /**
  * If a screen ever fails, Nuzzle shows this instead of closing. Feeds are saved as they're logged, so
