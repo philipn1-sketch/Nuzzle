@@ -69,7 +69,7 @@ export default function FeedEditor() {
   const day0 = new Date(new Date(draft.start).setHours(0, 0, 0, 0)).getTime();
   const both = draft.leftMin > 0 && draft.rightMin > 0;
 
-  const when = Math.abs(now - draft.start) < 2 * MIN ? t('Now') : `${dayLabel(day0, now)} ${timeOf(draft.start)}`;
+  const when = !existing && Math.abs(now - draft.start) < 2 * MIN ? t('Now') : `${dayLabel(day0, now)} ${timeOf(draft.start)}`;
 
   return (
     <Screen>

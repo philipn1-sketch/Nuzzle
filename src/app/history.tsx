@@ -154,7 +154,7 @@ export default function History() {
     const weight = liveEntries(entries).filter((e) => e.kind === 'growth' && e.weightG).sort((a, b) => b.at - a.at)[0];
     const facts: [string, string][] = [
       [t('Feeds a day'), String(feedsADay)],
-      [t('Nursing time'), breastADay < 60_000 ? t('{m}m', { m: 0 }) : span(breastADay)],
+      [t('Nursing time'), breastADay <= 0 ? t('{m}m', { m: 0 }) : span(mins(breastADay) * 60_000)],
       [t('Nappies a day'), String(nappiesADay)],
       ...(weight?.weightG ? [[t('Weight'), weightText(weight.weightG, settings.units)] as [string, string]] : []),
     ];

@@ -99,7 +99,7 @@ export function TopBar({ title, left, right }: { title?: string; left?: ReactNod
     <View style={styles.topBar}>
       {title ? (
         <View style={[StyleSheet.absoluteFill, styles.topTitleBox]} pointerEvents="none">
-          <T style={[type.title, styles.topTitle]} accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={1.4}>{title}</T>
+          <T style={[type.title, styles.topTitle]} accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} maxFontSizeMultiplier={1.4}>{title}</T>
         </View>
       ) : null}
       <View style={styles.topSide}>{left}</View>
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
   pill: { minHeight: TAP, minWidth: TAP, borderRadius: TAP / 2, paddingHorizontal: space.l, alignItems: 'center', justifyContent: 'center' },
   topBar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.side, paddingVertical: space.s, gap: space.m, minHeight: TAP + space.l },
   topSide: { minWidth: TAP },
-  topTitleBox: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 120 },
+  topTitleBox: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 96 },
   topTitle: { textAlign: 'center' },
   choice: { flexDirection: 'row', borderWidth: 1.5, borderRadius: radius.row, overflow: 'hidden' },
   choiceItem: { flex: 1, minHeight: TAP, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.m },
