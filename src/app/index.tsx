@@ -1,10 +1,11 @@
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, Share, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Ring } from '../components/Ring';
 import { SideButton, type SideState } from '../components/SideButton';
-import { Card, Choice, PillButton, PrimaryButton, QuietButton, Screen, SecondaryButton, SnackbarSlot, T, TopBar } from '../components/ui';
+import { Card, Choice, PillButton, PrimaryButton, QuietButton, READABLE_WIDTH, Screen, SecondaryButton, SnackbarSlot, T, TopBar } from '../components/ui';
 import {
   activeFeed, endSide, feedStart, lastBreast, lastSaved, looksForgotten, runningSide, sideMs, suggestedSide, totalMs,
 } from '../core/feeds';
@@ -64,13 +65,16 @@ export default function Home() {
   const showStill = active !== null && !app.stillFeedingAnswered && looksForgotten(feeds, settings, now);
 
   const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   // Home never scrolls: the ring takes whatever height is left between the top bars and the side
   // buttons, after the button under it. Measured, so the plan bar, baby switch and sleep bar all fit.
   const [area, setArea] = useState(0);
   const showCode = app.sync.code !== null && !settings.codeSaved && !active;
   const under = active ? TAP : TAP + (showCode ? TAP + space.xl : 0);
   const room = area > 0 ? area - under - space.xl - 2 * space.l : height * 0.36;
-  const ring = Math.min(width - 2 * space.side - 40, room, 300);
+  // the content column, not the whole window: it stops at READABLE_WIDTH on a wide screen
+  const column = Math.min(width - insets.left - insets.right, READABLE_WIDTH);
+  const ring = Math.min(column - 2 * space.side - 40, room, 300);
   // a question card, or a phone too small for the ring, shows the same answer as plain text and may scroll
   const asking = showStill || showAsk;
   const compact = asking || ring < 200;
