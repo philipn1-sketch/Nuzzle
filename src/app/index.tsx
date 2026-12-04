@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Ring } from '../components/Ring';
 import { SideButton, type SideState } from '../components/SideButton';
+import { TodayPanel } from '../components/TodayPanel';
 import { Card, Choice, PillButton, PrimaryButton, QuietButton, READABLE_WIDTH, Screen, SecondaryButton, SnackbarSlot, T, TopBar } from '../components/ui';
 import {
   activeFeed, endSide, feedStart, lastBreast, lastSaved, looksForgotten, runningSide, sideMs, suggestedSide, totalMs,
@@ -72,8 +73,12 @@ export default function Home() {
   const showCode = app.sync.code !== null && !settings.codeSaved && !active;
   const under = active ? TAP : TAP + (showCode ? TAP + space.xl : 0);
   const room = area > 0 ? area - under - space.xl - 2 * space.l : height * 0.36;
-  // the content column, not the whole window: it stops at READABLE_WIDTH on a wide screen
-  const column = Math.min(width - insets.left - insets.right, READABLE_WIDTH);
+  // A wide, tall window (the unfolded iPhone Duo) is a double page: the timer and buttons on the
+  // left, today's feeds on the right. A phone on its side is too short for that.
+  const double = width >= 700 && height >= 500;
+  // the content column, not the whole window: it stops at READABLE_WIDTH on a wide screen, or half
+  // the window on a double page
+  const column = double ? Math.min((width - insets.left - insets.right) / 2, PAGE_WIDTH) : Math.min(width - insets.left - insets.right, READABLE_WIDTH);
   const ring = Math.min(column - 2 * space.side - 40, room, 300);
   // a question card, or a phone too small for the ring, shows the same answer as plain text and may scroll
   const asking = showStill || showAsk;
@@ -90,7 +95,9 @@ export default function Home() {
   if (!settings.onboarded && app.allFeeds.length === 0) return <Redirect href="/welcome" />;
 
   return (
-    <Screen>
+    <Screen maxWidth={double ? 2 * PAGE_WIDTH : READABLE_WIDTH}>
+      <View style={double ? styles.pages : styles.page}>
+      <View style={double ? styles.leftPage : styles.page}>
       <TopBar
         title={name}
         left={<PillButton label={t('History')} onPress={() => router.push('/history')} testID="open-history" />}
@@ -266,6 +273,13 @@ export default function Home() {
           ))}
         </View>
       </View>
+      </View>
+      {double && (
+        <View style={[styles.rightPage, { borderLeftColor: line(p) }]}>
+          <TodayPanel now={now} />
+        </View>
+      )}
+      </View>
 
       <Modal visible={more} transparent animationType="fade" onRequestClose={() => setMore(false)}>
         <Pressable style={[styles.shade, { backgroundColor: wash(p.bg, 'B3') }]} onPress={() => setMore(false)} accessibilityLabel={t('Close')} />
@@ -288,7 +302,14 @@ export default function Home() {
   );
 }
 
+/** The widest each page of the double page gets. */
+const PAGE_WIDTH = 560;
+
 const styles = StyleSheet.create({
+  page: { flex: 1 },
+  pages: { flex: 1, flexDirection: 'row' },
+  leftPage: { flex: 1, maxWidth: PAGE_WIDTH },
+  rightPage: { flex: 1, maxWidth: PAGE_WIDTH, borderLeftWidth: StyleSheet.hairlineWidth },
   scroll: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: space.side, paddingVertical: space.l },
   top: { gap: space.xl, alignItems: 'center' },
   centreText: { textAlign: 'center' },
