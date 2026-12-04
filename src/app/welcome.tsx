@@ -9,7 +9,7 @@ import { span } from '../core/format';
 import { planIsOn, referenceFor } from '../core/plan';
 import { useApp } from '../state/AppState';
 import { usePalette } from '../state/theme';
-import { line, radius, space, TAP, type } from '../theme';
+import { line, radius, space, TAP, type, keyboardLook } from '../theme';
 import { t, tk } from '../i18n';
 
 const TITLES = { 1: tk('Who are we feeding?'), 2: tk('Remind you when the next feed is due?'), 3: tk('Use a daily plan?') } as const;
@@ -78,6 +78,7 @@ export default function Welcome() {
           {step === 1 && (
             <View style={{ gap: space.m }}>
               <TextInput
+                keyboardAppearance={keyboardLook(p)}
                 testID="welcome-name"
                 value={baby.name}
                 onChangeText={(t) => updateBaby(baby.id, { name: t.slice(0, 30) })}

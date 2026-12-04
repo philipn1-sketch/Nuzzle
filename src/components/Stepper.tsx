@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { usePalette } from '../state/theme';
-import { radius, space, TAP, type } from '../theme';
+import { radius, space, TAP, type, keyboardLook } from '../theme';
 import { T } from './ui';
 import { t } from '../i18n';
 
@@ -93,6 +93,7 @@ export function Stepper({
       >
         {onType && typing !== null ? (
           <TextInput
+            keyboardAppearance={keyboardLook(p)}
             autoFocus
             keyboardType="number-pad"
             placeholder={display}

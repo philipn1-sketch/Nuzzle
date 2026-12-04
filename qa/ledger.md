@@ -13,3 +13,16 @@ All three reached first success in 3 to 8 actions. No freeze; a running feed sur
 - **Snackbar:** on Home it floats above the side buttons instead of pushing the layout, so nothing moves under a thumb when it goes.
 - **Remove this baby:** asks "Remove this baby?" with the baby's name and Cancel, in all 9 languages.
 - **Privacy:** a Privacy row in Settings opens the privacy policy.
+
+## Run 1: impatient and mobile (17e)
+Both reached first success: impatient in 9 taps, mobile in 8 (5 is the minimum). Nothing moved under the thumb when the snackbar went. Problems: on a phone on its side the running timer was cut off behind Done and "Discard this feed" couldn't be reached; "+ Log something" was the brightest thing on an empty Home and has no breastfeed in it; Add made a nameless second baby; the keyboard was light on the night look.
+
+## Fix pass 2
+- **Phone on its side:** Home sits side by side: the timer and Discard on the left, Done and the side buttons on the right.
+- **Empty Home:** "+ Log something" is quiet until the first feed, so Left and Right are the first thing to tap.
+- **Another baby:** asks for the baby's name first (iPhone).
+- **Keyboard:** dark on the night look, everywhere you type.
+- **Titles:** fit beside the folded Duo's camera strip ("Backup and sharing").
+- **Feed editor:** a saved feed shows its start time, not "Now".
+- **Summary:** Nursing time rounds like the feed list, so a short feed isn't "1 min" in one place and "0m" in another.
+- **By design:** no snackbar when a feed starts (Discard is the way out); the reminder question is in setup, so the card after the first feed rarely shows.

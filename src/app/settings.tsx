@@ -16,7 +16,7 @@ import type { ThemeChoice } from '../core/types';
 import { hasData, useApp } from '../state/AppState';
 import { usePalette } from '../state/theme';
 import { openStoreForReview } from '../services/review';
-import { space, TAP, type } from '../theme';
+import { space, TAP, type, keyboardLook } from '../theme';
 import { t, tn } from '../i18n';
 
 export default function SettingsScreen() {
@@ -44,6 +44,7 @@ export default function SettingsScreen() {
               <View style={styles.pair}>
                 <T tone="muted">{t('Name')}</T>
                 <TextInput
+                  keyboardAppearance={keyboardLook(p)}
                   testID={i === 0 ? 'baby-name' : `baby-name-${i}`}
                   value={b.name}
                   onChangeText={(t) => updateBaby(b.id, { name: t.slice(0, 30) })}
@@ -148,7 +149,13 @@ export default function SettingsScreen() {
               onPress={() => router.push('/plus')}
             />
           )}
-          <LinkRow label={t('Another baby')} value={t('Add')} testID="add-baby" onPress={plus ? addBaby : () => router.push('/plus?feature=babies')} />
+          <LinkRow label={t('Another baby')} value={t('Add')} testID="add-baby" onPress={!plus ? () => router.push('/plus?feature=babies') : Platform.OS === 'ios'
+            // asks for the name first, so a second baby never turns up as a nameless "Baby"
+            ? () => Alert.prompt(t("Baby's name"), undefined, [
+                { text: t('Cancel'), style: 'cancel' },
+                { text: t('Add'), onPress: (name?: string) => addBaby(name ?? '') },
+              ], 'plain-text', '', undefined, { userInterfaceStyle: keyboardLook(p) })
+            : () => addBaby()} />
         </Card>
 
         <Card style={{ gap: space.xs }}>

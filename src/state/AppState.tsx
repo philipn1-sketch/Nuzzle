@@ -71,7 +71,7 @@ interface AppStateValue {
   remove: (id: string) => void;
   updateSettings: (patch: Partial<Settings>) => void;
   switchBaby: (id: string) => void;
-  addBaby: () => void;
+  addBaby: (name?: string) => void;
   updateBaby: (id: string, patch: Partial<Omit<Baby, 'id'>>) => void;
   /** Only a baby with no feeds can be removed, so nothing is ever lost. */
   removeBaby: (id: string) => void;
@@ -401,10 +401,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     updateSettings({ activeBabyId: id });
   }, [updateSettings]);
 
-  const addBaby = useCallback(() => {
+  const addBaby = useCallback((name = '') => {
     setSettings((s) => {
       const id = `b${Date.now().toString(36)}`;
-      const next = { ...s, babies: [...s.babies, { id, name: '', birthday: null }], activeBabyId: id, babiesUpdatedAt: Date.now() };
+      const next = { ...s, babies: [...s.babies, { id, name: name.trim().slice(0, 30), birthday: null }], activeBabyId: id, babiesUpdatedAt: Date.now() };
       db.putSettings(next);
       return next;
     });

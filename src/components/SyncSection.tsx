@@ -8,7 +8,7 @@ import { CODE_LENGTH, cleanCode, isCode, makeCode, showCode } from '../core/sync
 import { deleteBackup } from '../services/sync';
 import { useApp, useNow } from '../state/AppState';
 import { usePalette } from '../state/theme';
-import { radius, space, TAP, type } from '../theme';
+import { radius, space, TAP, type, keyboardLook } from '../theme';
 import { PlusCard } from './PlusGate';
 import { QuietButton, SecondaryButton, T } from './ui';
 import { t } from '../i18n';
@@ -132,6 +132,7 @@ export function SyncSection() {
         <View style={{ gap: space.s }}>
           <T style={type.label}>{t('Type the family code from the other phone.')}</T>
           <TextInput
+            keyboardAppearance={keyboardLook(p)}
             testID="join-code"
             value={typed}
             onChangeText={(t) => setTyped(t.slice(0, CODE_LENGTH + 4))}

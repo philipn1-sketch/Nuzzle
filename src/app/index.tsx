@@ -76,9 +76,12 @@ export default function Home() {
   // A wide, tall window (the unfolded iPhone Duo) is a double page: the timer and buttons on the
   // left, today's feeds on the right. A phone on its side is too short for that.
   const double = width >= 700 && height >= 500;
+  // a phone on its side: the ring on the left, Done and the side buttons on the right, so nothing
+  // is cut off and both thumbs reach the buttons
+  const sideways = !double && width > height && height < 500;
   // the content column, not the whole window: it stops at READABLE_WIDTH on a wide screen, or half
   // the window on a double page
-  const column = double ? Math.min((width - insets.left - insets.right) / 2, PAGE_WIDTH) : Math.min(width - insets.left - insets.right, READABLE_WIDTH);
+  const column = double || sideways ? Math.min((width - insets.left - insets.right) / 2, PAGE_WIDTH) : Math.min(width - insets.left - insets.right, READABLE_WIDTH);
   const ring = Math.min(column - 2 * space.side - 40, room, 300);
   // a question card, or a phone too small for the ring, shows the same answer as plain text and may scroll
   const asking = showStill || showAsk;
@@ -95,7 +98,7 @@ export default function Home() {
   if (!settings.onboarded && app.allFeeds.length === 0) return <Redirect href="/welcome" />;
 
   return (
-    <Screen maxWidth={double ? 2 * PAGE_WIDTH : READABLE_WIDTH}>
+    <Screen maxWidth={double || sideways ? 2 * PAGE_WIDTH : READABLE_WIDTH}>
       <View style={double ? styles.pages : styles.page}>
       <View style={double ? styles.leftPage : styles.page}>
       <TopBar
@@ -143,6 +146,7 @@ export default function Home() {
           <PillButton label={t('Woke up')} onPress={app.toggleSleep} testID="woke-up" a11yLabel={t('She woke up')} />
         </View>
       )}
+      <View style={sideways ? styles.sideways : styles.page}>
       {/* it only scrolls when something doesn't fit, such as a question card or very large text */}
       <View style={{ flex: 1 }} onLayout={(e) => setArea(e.nativeEvent.layout.height)}>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.scroll} scrollEnabled={asking} alwaysBounceVertical={false} showsVerticalScrollIndicator={false}>
@@ -201,7 +205,7 @@ export default function Home() {
 
           {!asking && !active && (
             <View style={styles.wide}>
-              <SecondaryButton strong label={t('+ Log something')} onPress={() => setMore(true)} testID="log" />
+              <SecondaryButton strong={last !== null} label={t('+ Log something')} onPress={() => setMore(true)} testID="log" />
             </View>
           )}
           {showCode && !asking && (
@@ -251,7 +255,7 @@ export default function Home() {
       </ScrollView>
       </View>
 
-      <View style={styles.bottom}>
+      <View style={[styles.bottom, sideways && styles.bottomSide]}>
         {/* The snackbar floats above the buttons rather than pushing Home up: when it went, the layout
             moved back and a late tap on Undo landed on + Log something. */}
         <View style={styles.snackHolder}>
@@ -276,6 +280,7 @@ export default function Home() {
             </View>
           ))}
         </View>
+      </View>
       </View>
       </View>
       {double && (
@@ -312,6 +317,8 @@ const PAGE_WIDTH = 560;
 const styles = StyleSheet.create({
   page: { flex: 1 },
   pages: { flex: 1, flexDirection: 'row' },
+  sideways: { flex: 1, flexDirection: 'row' },
+  bottomSide: { flex: 1, justifyContent: 'center', paddingBottom: space.s },
   leftPage: { flex: 1, maxWidth: PAGE_WIDTH },
   rightPage: { flex: 1, maxWidth: PAGE_WIDTH, borderLeftWidth: StyleSheet.hairlineWidth },
   scroll: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: space.side, paddingVertical: space.l },

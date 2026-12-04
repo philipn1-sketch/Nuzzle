@@ -9,7 +9,7 @@ import { draftFrom, effectiveEndSide, feedStart, lastBreast, other, type FeedDra
 import { amount, dayLabel, fromOz, timeOf, toOz } from '../../core/format';
 import type { Milk, Side } from '../../core/types';
 import { useApp } from '../../state/AppState';
-import { line, radius, space, TAP, type } from '../../theme';
+import { line, radius, space, TAP, type, keyboardLook } from '../../theme';
 import { usePalette } from '../../state/theme';
 import { t } from '../../i18n';
 
@@ -166,6 +166,7 @@ export default function FeedEditor() {
         )}
         {noteOpen || draft.note ? (
           <TextInput
+            keyboardAppearance={keyboardLook(p)}
             testID="note"
             value={draft.note ?? ''}
             onChangeText={(t) => set({ note: t.slice(0, 200) })}

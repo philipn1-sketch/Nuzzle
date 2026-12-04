@@ -62,3 +62,6 @@ export const chipStyle = (p: Palette, color: string) =>
   p.bg === palettes.day.bg
     ? { backgroundColor: p.surface, borderWidth: 1.5, borderColor: color }
     : { backgroundColor: wash(color) };
+
+/** A dark keyboard on the night look, so typing at night doesn't light the room. */
+export const keyboardLook = (p: Palette): 'dark' | 'light' => (p.bg === palettes.night.bg ? 'dark' : 'light');

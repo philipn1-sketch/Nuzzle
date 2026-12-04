@@ -9,7 +9,7 @@ import { amount, dayLabel, fromOz, span, timeOf, toOz } from '../../core/format'
 import type { Entry, EntryKind, Nappy } from '../../core/types';
 import { useApp } from '../../state/AppState';
 import { usePalette } from '../../state/theme';
-import { line, radius, space, TAP, type } from '../../theme';
+import { line, radius, space, TAP, type, keyboardLook } from '../../theme';
 import { t, tk } from '../../i18n';
 
 const MIN = 60_000;
@@ -183,6 +183,7 @@ export default function EntryEditor() {
           {!quickNappy && (
             <Row label={t('Note')}>
               <TextInput
+                keyboardAppearance={keyboardLook(p)}
                 testID="note"
                 value={draft.note ?? ''}
                 onChangeText={(t) => set({ note: t.slice(0, 200) })}
