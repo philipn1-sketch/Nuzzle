@@ -34,3 +34,12 @@ First success in 9 actions. All seven checks passed, landscape included. Undo af
 - **Undo:** a message with Undo stays 10 s instead of 6.
 - **Setup:** the keyboard's return key says Next and moves on.
 - **Wording:** "A gentle rhythm for your baby's age. You can change it any time." and "Last 7 days, averaged over 3 days with feeds", in all 9 languages.
+
+## Judge (round 2)
+Needs round 3: confirm Undo timing, the return key, landscape Undo, an empty baby name, and late taps on the folded Duo (`judge.md`).
+
+## Fix pass 4
+- **Another baby:** Add with an empty name adds nothing.
+
+## Run 3: breaker (17e and Duo folded)
+Seven of nine checks passed. Left open: a late tap where Undo was opens the harmless Log sheet on the folded Duo; a tap right after the Log sheet closes is lost during its fade; a dark blank screen of 4 to 8 s at cold launch on the simulator, to check on a phone.
