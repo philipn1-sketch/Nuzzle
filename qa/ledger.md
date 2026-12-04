@@ -26,3 +26,11 @@ Both reached first success: impatient in 9 taps, mobile in 8 (5 is the minimum).
 - **Feed editor:** a saved feed shows its start time, not "Now".
 - **Summary:** Nursing time rounds like the feed list, so a short feed isn't "1 min" in one place and "0m" in another.
 - **By design:** no snackbar when a feed starts (Discard is the way out); the reminder question is in setup, so the card after the first feed rarely shows.
+
+## Run 2: mobile (17e)
+First success in 9 actions. All seven checks passed, landscape included. Undo after Discard was missed twice because the 6 s snackbar had gone.
+
+## Fix pass 3
+- **Undo:** a message with Undo stays 10 s instead of 6.
+- **Setup:** the keyboard's return key says Next and moves on.
+- **Wording:** "A gentle rhythm for your baby's age. You can change it any time." and "Last 7 days, averaged over 3 days with feeds", in all 9 languages.

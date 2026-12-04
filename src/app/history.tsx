@@ -170,7 +170,7 @@ export default function History() {
     };
     return (
       <Card style={{ gap: 14 }}>
-        <T tone="muted" style={type.label} accessibilityRole="header">{logged.length < 7 && logged.length > 0 ? t('Last 7 days, averaged over the {n} logged', { n: logged.length }) : t('Last 7 days')}</T>
+        <T tone="muted" style={type.label} accessibilityRole="header">{logged.length < 7 && logged.length > 0 ? t('Last 7 days, averaged over {days} with feeds', { days: tn('{n} day', '{n} days', logged.length) }) : t('Last 7 days')}</T>
         {facts.map(([k, v]) => (
           <View key={k} style={styles.fact} accessible accessibilityLabel={`${k}: ${v}`}>
             <T tone="muted">{k}</T>

@@ -4,7 +4,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { SNACKBAR_MS } from '../config';
+import { SNACKBAR_MS, SNACKBAR_UNDO_MS } from '../config';
 import { useApp } from '../state/AppState';
 import { usePalette } from '../state/theme';
 import { line, radius, space, TAP, type, wash } from '../theme';
@@ -150,7 +150,7 @@ export function SnackbarSlot() {
     y.setValue(reduce ? 1 : 0);
     Animated.spring(y, { toValue: 1, useNativeDriver: true, speed: 20, bounciness: 0 }).start();
     AccessibilityInfo.announceForAccessibility(snack.message);
-    const t = setTimeout(hideSnack, SNACKBAR_MS);
+    const t = setTimeout(hideSnack, snack.actions.length > 0 ? SNACKBAR_UNDO_MS : SNACKBAR_MS);
     return () => clearTimeout(t);
   }, [snack, hideSnack, y]);
 

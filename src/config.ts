@@ -14,6 +14,8 @@ export const MIN_FEED_MS = 5_000;
 
 /** How long the snackbar with Undo stays up. */
 export const SNACKBAR_MS = 6_000;
+/** A message with Undo stays longer: a parent holding a baby can't always tap within seconds. */
+export const SNACKBAR_UNDO_MS = 10_000;
 
 export const REMINDER_DEFAULT_MIN = 120;
 export const REMINDER_MIN_MIN = 60;

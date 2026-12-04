@@ -86,7 +86,9 @@ export default function Welcome() {
                 placeholderTextColor={p.muted}
                 autoCapitalize="words"
                 autoCorrect={false}
-                returnKeyType="done"
+                returnKeyType="next"
+                // the return key moves on, as Next can sit low beside the keyboard
+                onSubmitEditing={next}
                 accessibilityLabel={t("Baby's name")}
                 style={[type.title, styles.field, { color: p.ink, backgroundColor: p.surface }]}
               />
@@ -138,7 +140,7 @@ export default function Welcome() {
                 options={[{ value: 'on', label: t('On') }, { value: 'off', label: t('Off') }]}
               />
               <T tone="muted" style={type.label}>
-                {t('A gentle rhythm for her age. You can bend it any time.')}{plus ? '' : ` ${t('The daily plan is part of Nuzzle Plus.')}`}
+                {t("A gentle rhythm for your baby's age. You can change it any time.")}{plus ? '' : ` ${t('The daily plan is part of Nuzzle Plus.')}`}
               </T>
             </View>
           )}
