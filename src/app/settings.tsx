@@ -153,7 +153,7 @@ export default function SettingsScreen() {
             // asks for the name first, so a second baby never turns up as a nameless "Baby"
             ? () => Alert.prompt(t("Baby's name"), undefined, [
                 { text: t('Cancel'), style: 'cancel' },
-                { text: t('Add'), onPress: (name?: string) => addBaby(name ?? '') },
+                { text: t('Add'), onPress: (name?: string) => { if (name?.trim()) addBaby(name); } },
               ], 'plain-text', '', undefined, { userInterfaceStyle: keyboardLook(p) })
             : () => addBaby()} />
         </Card>
