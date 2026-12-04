@@ -406,6 +406,7 @@ const es: Dictionary = {
   "Opening Google Play": "Abriendo Google Play",
   "Payment is charged to your Google Play account. Monthly renews automatically at {price} until you cancel it in Google Play, under Payments and subscriptions.": "El pago se carga a tu cuenta de Google Play. La suscripción mensual se renueva automáticamente a {price} hasta que la canceles en Google Play, en Pagos y suscripciones.",
   "One payment, charged to your Google Play account.": "Un solo pago, cargado a tu cuenta de Google Play.",
+  "Remove this baby?": "¿Quitar a este bebé?",
 };
 
 export default es;

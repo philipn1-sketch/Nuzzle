@@ -1,12 +1,13 @@
 import Constants from 'expo-constants';
 import { useState } from 'react';
 import { router } from 'expo-router';
-import { Linking, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { CalendarSheet } from '../components/CalendarSheet';
 import { Stepper } from '../components/Stepper';
 import { Card, Choice, PillButton, QuietButton, Screen, T, TopBar } from '../components/ui';
-import { APP_NAME, REMINDER_MAX_MIN, REMINDER_MIN_MIN, REMINDER_STEP_MIN } from '../config';
+import { APP_NAME, PRIVACY_URL, REMINDER_MAX_MIN, REMINDER_MIN_MIN, REMINDER_STEP_MIN } from '../config';
+import { babyName } from '../core/reminder';
 import { dayStartOf } from '../core/feeds';
 import { span, spanWords } from '../core/format';
 import { planIsOn } from '../core/plan';
@@ -77,7 +78,12 @@ export default function SettingsScreen() {
                 }}
                 onCancel={() => setCalendarFor(null)}
               />
-              {canRemove && <QuietButton label={t('Remove this baby')} onPress={() => removeBaby(b.id)} style={styles.left} />}
+              {canRemove && <QuietButton label={t('Remove this baby')} style={styles.left} onPress={() =>
+                // a slip here would take a baby away, so it asks first
+                Alert.alert(t('Remove this baby?'), babyName(b), [
+                  { text: t('Cancel'), style: 'cancel' },
+                  { text: t('Remove this baby'), style: 'destructive', onPress: () => removeBaby(b.id) },
+                ])} />}
             </Card>
           );
         })}
@@ -145,11 +151,13 @@ export default function SettingsScreen() {
           <LinkRow label={t('Another baby')} value={t('Add')} testID="add-baby" onPress={plus ? addBaby : () => router.push('/plus?feature=babies')} />
         </Card>
 
-        {Platform.OS !== 'web' && (
-          <Card style={{ gap: space.xs }}>
+        <Card style={{ gap: space.xs }}>
+          {Platform.OS !== 'web' && (
             <LinkRow label={t('Rate {app}', { app: APP_NAME })} value="★" testID="rate" onPress={() => openStoreForReview().catch(() => {})} />
-          </Card>
-        )}
+          )}
+          {/* what is kept and where, a tap away for a parent who wants to check */}
+          <LinkRow label={t('Privacy')} value="" testID="privacy" onPress={() => Linking.openURL(PRIVACY_URL).catch(() => {})} />
+        </Card>
 
         <T tone="muted" style={[type.small, { textAlign: 'center', marginTop: space.l }]}>
           {APP_NAME} {Constants.expoConfig?.version ?? ''}

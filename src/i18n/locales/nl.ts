@@ -406,6 +406,7 @@ const nl: Dictionary = {
   "Opening Google Play": "Google Play wordt geopend",
   "Payment is charged to your Google Play account. Monthly renews automatically at {price} until you cancel it in Google Play, under Payments and subscriptions.": "De betaling wordt via je Google Play-account afgeschreven. Het maandabonnement wordt automatisch verlengd voor {price} totdat je het opzegt in Google Play, onder Betalingen en abonnementen.",
   "One payment, charged to your Google Play account.": "Eén betaling, via je Google Play-account.",
+  "Remove this baby?": "Deze baby verwijderen?",
 };
 
 export default nl;

@@ -406,6 +406,7 @@ const ko: Dictionary = {
   "Opening Google Play": "Google Play 여는 중",
   "Payment is charged to your Google Play account. Monthly renews automatically at {price} until you cancel it in Google Play, under Payments and subscriptions.": "결제는 Google Play 계정으로 청구됩니다. 월간 플랜은 Google Play의 결제 및 정기 결제에서 해지할 때까지 {price}에 자동 갱신됩니다.",
   "One payment, charged to your Google Play account.": "한 번 결제하며, Google Play 계정으로 청구됩니다.",
+  "Remove this baby?": "이 아기를 삭제할까요?",
 };
 
 export default ko;

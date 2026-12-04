@@ -407,6 +407,7 @@ const zh: Dictionary = {
   "Opening Google Play": "正在打开 Google Play",
   "Payment is charged to your Google Play account. Monthly renews automatically at {price} until you cancel it in Google Play, under Payments and subscriptions.": "费用将从你的 Google Play 账号扣除。月度订阅会以 {price} 自动续订，直到你在 Google Play 的“付款和订阅”中取消。",
   "One payment, charged to your Google Play account.": "一次性付款，从你的 Google Play 账号扣除。",
+  "Remove this baby?": "要移除这个宝宝吗？",
 };
 
 export default zh;

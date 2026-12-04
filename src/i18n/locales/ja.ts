@@ -406,6 +406,7 @@ const ja: Dictionary = {
   "Opening Google Play": "Google Play を開いています",
   "Payment is charged to your Google Play account. Monthly renews automatically at {price} until you cancel it in Google Play, under Payments and subscriptions.": "お支払いは Google Play アカウントに請求されます。月額プランは、Google Play の「お支払いと定期購入」で解約するまで {price} で自動更新されます。",
   "One payment, charged to your Google Play account.": "1 回のお支払いで、Google Play アカウントに請求されます。",
+  "Remove this baby?": "この赤ちゃんを削除しますか？",
 };
 
 export default ja;

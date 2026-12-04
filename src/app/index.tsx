@@ -252,7 +252,11 @@ export default function Home() {
       </View>
 
       <View style={styles.bottom}>
-        <SnackbarSlot />
+        {/* The snackbar floats above the buttons rather than pushing Home up: when it went, the layout
+            moved back and a late tap on Undo landed on + Log something. */}
+        <View style={styles.snackHolder}>
+          <View style={styles.snackFloat}><SnackbarSlot /></View>
+        </View>
         {active && <PrimaryButton label={t('Done')} onPress={() => app.done()} testID="done" hint={t('Stops and saves this feed')} />}
         <View style={styles.sides}>
           {(['L', 'R'] as const).map((s) => (
@@ -326,6 +330,8 @@ const styles = StyleSheet.create({
   cardButtons: { gap: space.xs, marginTop: space.l },
   bottom: { gap: space.m, paddingHorizontal: space.side, paddingTop: space.s },
   sides: { flexDirection: 'row', gap: space.m, paddingTop: space.s },
+  snackHolder: { height: 0, zIndex: 2 },
+  snackFloat: { position: 'absolute', left: 0, right: 0, bottom: space.s },
   shade: { flex: 1 },
   sheet: { gap: space.s, paddingHorizontal: space.side, paddingTop: space.m, paddingBottom: space.xxl, borderTopLeftRadius: radius.big, borderTopRightRadius: radius.big },
   grabber: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, marginBottom: space.s },
