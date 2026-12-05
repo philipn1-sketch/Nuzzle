@@ -127,6 +127,12 @@
     ],
     "experiments": {
       "typedRoutes": false
+    },
+    "owner": "philipn1-sketch",
+    "extra": {
+      "eas": {
+        "projectId": "824c7a82-7fab-4078-b8db-64d70b6a7bfa"
+      }
     }
   }
 }
