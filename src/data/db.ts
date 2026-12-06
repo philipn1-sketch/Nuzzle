@@ -91,3 +91,8 @@ export function putEntry(e: Entry): void {
 export function removeEntry(id: string): void {
   db.runSync('DELETE FROM entries WHERE id = ?', id);
 }
+
+/** Delete all my data: every feed, entry, setting and saved value, such as how far sync got. */
+export function clearAll(): void {
+  db.execSync('DELETE FROM feeds; DELETE FROM entries; DELETE FROM settings;');
+}

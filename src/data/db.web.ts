@@ -28,3 +28,11 @@ export const setValue = (key: string, value: unknown): void => {
 export const loadEntries = (): Entry[] => read<Entry[]>('nuzzle.entries', []);
 export const putEntry = (e: Entry): void => write('nuzzle.entries', [...loadEntries().filter((x) => x.id !== e.id), e]);
 export const removeEntry = (id: string): void => write('nuzzle.entries', loadEntries().filter((x) => x.id !== id));
+/** Delete all my data: every feed, entry, setting and saved value. */
+export const clearAll = (): void => {
+  try {
+    const store = globalThis.localStorage;
+    if (!store) return;
+    for (const k of Object.keys(store)) if (k.startsWith('nuzzle.')) store.removeItem(k);
+  } catch {}
+};

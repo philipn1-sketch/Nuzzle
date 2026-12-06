@@ -7,20 +7,19 @@ import {
   type DraftProblem, type FeedDraft,
 } from '../core/feeds';
 import { planIsOn, referenceById, referenceFor } from '../core/plan';
-import { PLUS_FREE_FOR_EVERYONE, hasPlus, trialEndsAt } from '../core/plus';
-import { amount, mins, sideWord, timeOf } from '../core/format';
+import { hasPlus, shouldOfferPlus, type PlusState } from '../core/plus';
+import { amount, mins, sideWord, span, timeOf } from '../core/format';
 import { activeBaby, babyName, feedsOf, nextFeedAt, planReminder } from '../core/reminder';
 import { loggedCount, reviewMilestone } from '../core/review';
-import { migrateSettings } from '../core/settings';
+import { DEFAULT_SETTINGS, migrateSettings, unitsForRegion } from '../core/settings';
 import type { Baby, Entry, Feed, Nappy, Settings, Side } from '../core/types';
 import { checkEntry, entriesOf, nappyTitle, runningSleep, sleepMs, startSleep as newSleep, wakeUp, type EntryProblem } from '../core/entries';
-import { span } from '../core/format';
 import { activityProps, glanceProps, waitingProps, watchWords, widgetWords } from '../core/glance';
 import * as db from '../data/db';
 import * as glance from '../services/glance';
 import * as nuzzleNative from '../../modules/nuzzle-native';
 import { mergeBabies, mergeFeeds, unsent, withNewerPlans } from '../core/sync';
-import { syncAvailable, syncWithServer } from '../services/sync';
+import { deleteBackup, syncAvailable, syncWithServer } from '../services/sync';
 import { tick } from '../services/haptics';
 import * as notify from '../services/notify';
 import { owned } from '../services/purchases';
@@ -86,6 +85,11 @@ interface AppStateValue {
   stopSync: () => void;
   syncNow: () => void;
   hideSnack: () => void;
+  /**
+   * Deletes everything this app keeps, here and online, then starts again from the welcome. Plus stays.
+   * Resolves false, with nothing deleted, when the online backup can't be reached.
+   */
+  deleteAllData: () => Promise<boolean>;
 }
 
 export interface SyncStatus {
@@ -136,17 +140,23 @@ function runningText(f: Feed): string {
 }
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
-  const [allFeeds, setAllFeeds] = useState<Feed[]>(() => db.loadFeeds());
-  const [settings, setSettings] = useState<Settings>(() => {
+  // Everything is read once, together: whether the phone already had feeds tells an existing install
+  // (which keeps Plus free) from a new one, even where no settings were ever saved.
+  const [boot] = useState(() => {
+    const feeds = db.loadFeeds();
+    const entries = db.loadEntries();
     const raw = db.loadSettings();
-    const s = migrateSettings(raw);
-    // the free week starts on first launch; saved now so a restart can't start it again
-    if (raw.plus === undefined) db.putSettings(s);
-    return s;
+    const hadData = feeds.length > 0 || entries.length > 0;
+    const s = migrateSettings(raw, hadData);
+    // saved now, so the next launch knows this phone already ran this version
+    if ((raw.plus as PlusState | undefined)?.pricing === undefined || raw.installedAt === undefined) db.putSettings(s);
+    return { feeds, entries, settings: s, firstSession: Object.keys(raw).length === 0 && !hadData };
   });
+  const [allFeeds, setAllFeeds] = useState<Feed[]>(boot.feeds);
+  const [settings, setSettings] = useState<Settings>(boot.settings);
   const baby = activeBaby(settings);
   const feeds = useMemo(() => feedsOf(allFeeds, settings, baby.id), [allFeeds, settings, baby.id]);
-  const [allEntries, setAllEntries] = useState<Entry[]>(() => db.loadEntries());
+  const [allEntries, setAllEntries] = useState<Entry[]>(boot.entries);
   const entries = useMemo(() => entriesOf(allEntries, settings, baby.id), [allEntries, settings, baby.id]);
   const [permission, setPermission] = useState<notify.Permission>('undetermined');
   const [snack, setSnack] = useState<Snack | null>(null);
@@ -154,6 +164,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [stillFeedingAnswered, setStillFeedingAnswered] = useState(false);
   const [foreground, setForeground] = useState(0);
   const snackId = useRef(0);
+  // the time of the latest Watch tap this phone has taken in
+  const [watchAt, setWatchAt] = useState(() => db.getValue<number>('watchAt') ?? 0);
+  const watchAtRef = useRef(watchAt);
 
   // the latest feeds, for undo actions that run after later renders
   const feedsRef = useRef(feeds);
@@ -193,7 +206,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   // message has settled, and only while Nuzzle is still on screen.
   const maybeAskForReview = useCallback(() => {
     const now = Date.now();
-    const milestone = reviewMilestone(settingsRef.current, loggedCount(allRef.current, allEntriesRef.current), now, settingsRef.current.onboarded === true);
+    const milestone = reviewMilestone(settingsRef.current, loggedCount(allRef.current, allEntriesRef.current), now, boot.firstSession);
     if (milestone === null) return;
     setTimeout(() => {
       if (RNAppState.currentState !== 'active') return;
@@ -204,7 +217,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       });
       askForReview().catch(() => {});
     }, 1500);
-  }, []);
+  }, [boot.firstSession]);
 
   useEffect(() => {
     notify.setUpNotifications().catch(() => {});
@@ -228,7 +241,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     const now = Date.now();
     const many = settings.babies.length > 1;
     // the daily plan, and so its feed times, is part of Nuzzle Plus
-    const plusNow = hasPlus(settings, now);
+    const plusNow = hasPlus(settings);
     const plans: notify.Planned[] = [];
     const notices: { babyId: string; text: string | null }[] = [];
     for (const b of settings.babies) {
@@ -245,13 +258,20 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     };
     const shown = props(baby);
     const others = settings.babies.filter((b) => b.id !== baby.id).map((b) => ({ ...props(b), babyId: b.id }));
-    // the home screen widget is part of Nuzzle Plus; in the free week it locks itself when the week ends
-    const trialEnd = settings.plus?.owned || PLUS_FREE_FOR_EVERYONE ? null : trialEndsAt(settings);
-    glance.updateWidget({ babies: [{ ...shown, babyId: baby.id }, ...others], locked: !plusNow, words: widgetWords() }, plusNow && trialEnd !== null ? trialEnd : null);
+    // the home screen widget is part of Nuzzle Plus
+    glance.updateWidget({ babies: [{ ...shown, babyId: baby.id }, ...others], locked: !plusNow, words: widgetWords() });
     glance.offerBabies(settings.babies);
-    // the same numbers go to the Watch and to Siri
+    // the same numbers go to the Watch and to Siri. The Watch also learns which of its own taps are in
+    // them, the start of a feed being timed and her gap, so it can carry on by itself away from the phone.
+    const running = activeFeed(feedsOf(allFeeds, settings, baby.id));
     try {
-      nuzzleNative.setGlance(JSON.stringify({ ...shown, words: { ...watchWords(), startLine: shown.startLine ?? '' } }));
+      nuzzleNative.setGlance(JSON.stringify({
+        ...shown,
+        words: { ...watchWords(), startLine: shown.startLine ?? '' },
+        watchAt: watchAtRef.current,
+        feedStart: running ? running.segments[0].start : 0,
+        gapMs: shown.lastStart > 0 && shown.dueAt > shown.lastStart ? shown.dueAt - shown.lastStart : settings.intervalMin * 60_000,
+      }));
     } catch {
       // the Watch and Siri just keep the last numbers they had
     }
@@ -277,14 +297,15 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       .then(() => notify.pendingReminderAt(baby.id))
       .then(setScheduledAt)
       .catch(() => setScheduledAt(null));
-  }, [allFeeds, settings, baby.id, permission, foreground]);
+  }, [allFeeds, settings, baby.id, permission, foreground, watchAt]);
 
   const lastTap = useRef({ side: 'L' as Side, at: 0 });
 
   const tap = useCallback(
     (side: Side, at?: number) => {
-      // half asleep, a double tap is one tap: ignore a second tap on the same side within 0.6 s
-      if (lastTap.current.side === side && Date.now() - lastTap.current.at < 600) return;
+      // half asleep, a double tap is one tap: ignore a second tap on the same side within 0.6 s. Taps from
+      // the Watch carry their own time and can arrive together after a while apart, so they all count.
+      if (at === undefined && lastTap.current.side === side && Date.now() - lastTap.current.at < 600) return;
       lastTap.current = { side, at: Date.now() };
       const before = activeFeed(feedsRef.current);
       const next = tapSide(before, side, clampAt(before, at), newId);
@@ -382,11 +403,17 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  // Taps made on the Watch, including any that arrived before the app was listening
+  // Taps made on the Watch, including any that arrived before the app was listening or while the
+  // phone was out of reach. Each is taken once, by the time it was made: the Watch sends a tap again
+  // if it isn't sure it arrived, and keeps showing it until the phone says it has it (`watchAt`).
   const watchRef = useRef({ tap, done });
   watchRef.current = { tap, done };
   useEffect(() => {
     const apply = (a: nuzzleNative.WatchAction) => {
+      if (typeof a.at !== 'number' || a.at <= watchAtRef.current) return;
+      watchAtRef.current = a.at;
+      db.setValue('watchAt', a.at);
+      setWatchAt(a.at);
       if (a.action === 'L' || a.action === 'R') watchRef.current.tap(a.action, a.at);
       else if (a.action === 'done') watchRef.current.done(a.at);
     };
@@ -566,7 +593,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const runSync = useCallback(async () => {
     const p = progressRef.current;
     // sharing is part of Nuzzle Plus; without it the feeds stay safe here and sharing picks up when it returns
-    if (!p || !syncAvailable || !hasPlus(settingsRef.current, Date.now())) return;
+    if (!p || !syncAvailable || !hasPlus(settingsRef.current)) return;
     if (busy.current) {
       again.current = true;
       return;
@@ -657,18 +684,75 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     updateSettings({ reminderAsked: true, remindersOn: true });
   }, [updateSettings]);
 
-  const plus = hasPlus(settings, Date.now());
+  const plus = hasPlus(settings);
+
+  // Nuzzle Plus is offered by itself once, on a later visit when nothing is being timed: never over a
+  // first feed, and never in the first days. After that it lives in Settings.
+  useEffect(() => {
+    const s = settingsRef.current;
+    const now = Date.now();
+    if (!shouldOfferPlus(s, loggedCount(allRef.current, allEntriesRef.current), now, boot.firstSession)) return;
+    if (activeFeed(allRef.current.filter((f) => f.deletedAt === null))) return;
+    const timer = setTimeout(() => {
+      if (RNAppState.currentState !== 'active') return;
+      updateSettings({ plusOfferedAt: now });
+      router.push('/plus');
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [foreground, boot.firstSession, updateSettings]);
+
+  const deleteAllData = useCallback(async (): Promise<boolean> => {
+    const code = progressRef.current?.code;
+    if (code && syncAvailable) {
+      try {
+        await deleteBackup(code);
+      } catch {
+        return false;
+      }
+    }
+    db.clearAll();
+    db.setValue('watchAt', watchAtRef.current);
+    await notify.clearAll().catch(() => {});
+    const cur = settingsRef.current;
+    // a fresh start, except Plus and the dates the rating prompt and the offer go by
+    const next: Settings = {
+      ...DEFAULT_SETTINGS,
+      babies: DEFAULT_SETTINGS.babies.map((b) => ({ ...b })),
+      units: unitsForRegion(),
+      onboarded: false,
+      plus: cur.plus,
+      installedAt: cur.installedAt,
+      plusOfferedAt: cur.plusOfferedAt,
+      reviewMilestone: cur.reviewMilestone,
+      reviewLastAsk: cur.reviewLastAsk,
+    };
+    db.putSettings(next);
+    settingsRef.current = next;
+    allRef.current = [];
+    allEntriesRef.current = [];
+    progressRef.current = null;
+    setProgress(null);
+    setSyncState('off');
+    setAllFeeds([]);
+    setAllEntries([]);
+    setSettings(next);
+    setSnack(null);
+    setStillFeedingAnswered(false);
+    // the widget, the lock screen timer, the Watch and Siri follow the empty state from the effect above
+    glance.resend();
+    return true;
+  }, []);
 
   const value = useMemo<AppStateValue>(
     () => ({
       plus, feeds, allFeeds, settings, baby, permission, scheduledAt, snack, stillFeedingAnswered,
       tap, startOn, done, discard, keepFeeding, saveDraft, remove, updateSettings, switchBaby, addBaby, updateBaby, removeBaby, askReminders, askNotifications, hideSnack,
       sync, startSync, stopSync, syncNow: runSync,
-      entries, allEntries, saveEntry, removeEntry, logNappy, toggleSleep,
+      entries, allEntries, saveEntry, removeEntry, logNappy, toggleSleep, deleteAllData,
     }),
     [plus, feeds, allFeeds, settings, baby, permission, scheduledAt, snack, stillFeedingAnswered, tap, startOn, done, discard, keepFeeding, saveDraft, remove,
       updateSettings, switchBaby, addBaby, updateBaby, removeBaby, askReminders, askNotifications, hideSnack, sync, startSync, stopSync, runSync,
-      entries, allEntries, saveEntry, removeEntry, logNappy, toggleSleep],
+      entries, allEntries, saveEntry, removeEntry, logNappy, toggleSleep, deleteAllData],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

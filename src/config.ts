@@ -1,13 +1,16 @@
 /** The app's name, in one place. Also update `name` in app.json, which is what the phone shows under the icon. */
 export const APP_NAME = 'Nuzzle';
 
-/** Nuzzle's own web pages, linked from the paywall, Settings and the App Store listing. */
-export const SITE_URL = 'https://quickquote-apps.web.app/nuzzle';
-export const PRIVACY_URL = `${SITE_URL}/privacy`;
-export const SUPPORT_URL = `${SITE_URL}/support`;
-/** The store's own terms, which cover Nuzzle's purchases: Apple's standard licence, or Google Play's terms. */
-export const TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
-export const PLAY_TERMS_URL = 'https://play.google.com/about/play-terms/';
+/**
+ * Nuzzle's own web pages, linked from the paywall, Settings and the store listings. They are the site/
+ * folder, published to GitHub Pages on every push (.github/workflows/pages.yml).
+ */
+export const SITE_URL = 'https://philipn1-sketch.github.io/Nuzzle';
+export const PRIVACY_URL = `${SITE_URL}/privacy/`;
+export const SUPPORT_URL = `${SITE_URL}/support/`;
+/** Nuzzle's terms of use, which cover Plus and link Apple's standard licence (EULA). */
+export const TERMS_URL = `${SITE_URL}/terms/`;
+export const SUPPORT_EMAIL = 'admin@quick-quote.com.au';
 
 /** Feeds shorter than this are treated as a mistap and not saved. */
 export const MIN_FEED_MS = 5_000;

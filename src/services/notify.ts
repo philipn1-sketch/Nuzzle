@@ -24,11 +24,13 @@ export async function setUpNotifications(): Promise<void> {
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('reminders', {
       name: t('Feed reminders'),
+      // eslint-disable-next-line import/namespace -- an enum the plugin can't see through
       importance: Notifications.AndroidImportance.HIGH,
       sound: 'default',
     });
     await Notifications.setNotificationChannelAsync('feeding', {
       name: t('Feed in progress'),
+      // eslint-disable-next-line import/namespace -- an enum the plugin can't see through
       importance: Notifications.AndroidImportance.LOW,
       sound: null,
       showBadge: false,
@@ -145,4 +147,10 @@ export async function pendingReminderAt(babyId: string): Promise<number | null> 
   if (!r) return null;
   const next = await Notifications.getNextTriggerDateAsync(r.trigger as Notifications.SchedulableNotificationTriggerInput).catch(() => null);
   return next ?? null;
+}
+
+/** Delete all my data: cancels every reminder Nuzzle queued and clears its notices. */
+export async function clearAll(): Promise<void> {
+  await Notifications.cancelAllScheduledNotificationsAsync();
+  await Notifications.dismissAllNotificationsAsync();
 }

@@ -13,3 +13,4 @@ export const askPermission = async (): Promise<Permission> => 'denied';
 export const syncReminders = async (_plans: Planned[], _clock: { hour: number; minute: number; body: string; silent?: boolean }[], _planFeeds: Planned[] = []) => {};
 export const showRunningNotice = async (_babyId: string, _body: string | null) => {};
 export const pendingReminderAt = async (_babyId: string): Promise<number | null> => null;
+export const clearAll = async () => {};

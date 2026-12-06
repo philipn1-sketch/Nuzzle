@@ -132,6 +132,10 @@ export interface Settings {
   codeSaved?: boolean;
   /** The first launch questions were answered or skipped. */
   onboarded?: boolean;
+  /** When Nuzzle was first opened on this phone (for older installs, the first open after updating). */
+  installedAt?: number;
+  /** When Nuzzle Plus was offered by itself, once, on a later visit. */
+  plusOfferedAt?: number;
   /** The highest logged count this phone asked for a rating at, and when it last asked. */
   reviewMilestone?: number;
   reviewLastAsk?: number;

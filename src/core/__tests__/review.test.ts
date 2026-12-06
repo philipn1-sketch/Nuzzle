@@ -1,25 +1,31 @@
-import { DAYS_BETWEEN_ASKS, loggedCount, reviewMilestone } from '../review';
+import { DAYS_AFTER_INSTALL, DAYS_BETWEEN_ASKS, loggedCount, reviewMilestone } from '../review';
 import type { Entry, Feed } from '../types';
 
 const DAY = 86_400_000;
 const now = 1_800_000_000_000;
+const fresh = { onboarded: true, installedAt: now - 10 * DAY };
 
 describe('rating prompt', () => {
-  it('waits for the first milestone and for the welcome to be done', () => {
-    expect(reviewMilestone({}, 4, now, true)).toBeNull();
-    expect(reviewMilestone({}, 5, now, true)).toBe(5);
-    expect(reviewMilestone({}, 5, now, false)).toBeNull();
+  it('asks only right as a milestone is reached, after the welcome', () => {
+    expect(reviewMilestone(fresh, 4, now, false)).toBeNull();
+    expect(reviewMilestone(fresh, 5, now, false)).toBe(5);
+    expect(reviewMilestone(fresh, 6, now, false)).toBeNull();
+    expect(reviewMilestone({ ...fresh, onboarded: false }, 5, now, false)).toBeNull();
   });
 
-  it('asks once per milestone', () => {
-    expect(reviewMilestone({ reviewMilestone: 5, reviewLastAsk: now - 30 * DAY }, 12, now, true)).toBeNull();
-    expect(reviewMilestone({ reviewMilestone: 5, reviewLastAsk: now - 30 * DAY }, 20, now, true)).toBe(20);
+  it('never asks in the first session or the first three days', () => {
+    expect(reviewMilestone(fresh, 5, now, true)).toBeNull();
+    expect(reviewMilestone({ ...fresh, installedAt: now - (DAYS_AFTER_INSTALL * DAY - 1) }, 5, now, false)).toBeNull();
+    expect(reviewMilestone({ ...fresh, installedAt: now - DAYS_AFTER_INSTALL * DAY }, 5, now, false)).toBe(5);
+    expect(reviewMilestone({ onboarded: true }, 5, now, false)).toBeNull();
   });
 
-  it('leaves ten days between asks, then asks at the highest milestone reached', () => {
-    const state = { reviewMilestone: 5, reviewLastAsk: now - (DAYS_BETWEEN_ASKS - 1) * DAY };
-    expect(reviewMilestone(state, 60, now, true)).toBeNull();
-    expect(reviewMilestone(state, 60, now + 2 * DAY, true)).toBe(50);
+  it('asks only for a new milestone, and at most once every 120 days', () => {
+    const asked = { ...fresh, reviewMilestone: 20, reviewLastAsk: now - (DAYS_BETWEEN_ASKS - 1) * DAY };
+    expect(reviewMilestone(asked, 50, now, false)).toBeNull();
+    expect(reviewMilestone(asked, 50, now + 2 * DAY, false)).toBe(50);
+    expect(reviewMilestone({ ...asked, reviewMilestone: 50 }, 50, now + 2 * DAY, false)).toBeNull();
+    expect(reviewMilestone({ ...asked, reviewMilestone: 50 }, 20, now + 2 * DAY, false)).toBeNull();
   });
 
   it('counts finished feeds and entries that were not deleted', () => {

@@ -6,21 +6,22 @@ import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, TextInput,
 import { CalendarSheet } from '../components/CalendarSheet';
 import { Stepper } from '../components/Stepper';
 import { Card, Choice, PillButton, QuietButton, Screen, T, TopBar } from '../components/ui';
-import { APP_NAME, PRIVACY_URL, REMINDER_MAX_MIN, REMINDER_MIN_MIN, REMINDER_STEP_MIN } from '../config';
+import {
+  APP_NAME, PRIVACY_URL, REMINDER_MAX_MIN, REMINDER_MIN_MIN, REMINDER_STEP_MIN, SITE_URL, SUPPORT_EMAIL, SUPPORT_URL, TERMS_URL,
+} from '../config';
 import { babyName } from '../core/reminder';
 import { dayStartOf } from '../core/feeds';
 import { span, spanWords } from '../core/format';
 import { planIsOn } from '../core/plan';
-import { PLUS_FREE_FOR_EVERYONE, trialDaysLeft } from '../core/plus';
 import type { ThemeChoice } from '../core/types';
 import { hasData, useApp } from '../state/AppState';
 import { usePalette } from '../state/theme';
 import { openStoreForReview } from '../services/review';
 import { space, TAP, type, keyboardLook } from '../theme';
-import { t, tn } from '../i18n';
+import { t } from '../i18n';
 
 export default function SettingsScreen() {
-  const { settings, baby, updateSettings, permission, askReminders, allFeeds, allEntries, addBaby, updateBaby, removeBaby, sync, plus } = useApp();
+  const { settings, baby, updateSettings, permission, askReminders, allFeeds, allEntries, addBaby, updateBaby, removeBaby, sync, plus, deleteAllData } = useApp();
   const p = usePalette();
   const now = Date.now();
   const [calendarFor, setCalendarFor] = useState<string | null>(null);
@@ -140,15 +141,7 @@ export default function SettingsScreen() {
           />
           <LinkRow label={t('Backup and sharing')} value={sync.code ? t('On') : t('Off')} testID="open-sharing" onPress={() => router.push('/sharing')} />
           <LinkRow label={t('Daily plan')} value={planOn ? t('On') : t('Off')} testID="open-plan" onPress={() => router.push('/plan')} />
-          {/* nothing to sell while every feature is free */}
-          {!PLUS_FREE_FOR_EVERYONE && (
-            <LinkRow
-              label={t('Nuzzle Plus')}
-              value={settings.plus?.owned ? t('On') : plus ? tn('{n} day free', '{n} days free', trialDaysLeft(settings, now)) : t('Off')}
-              testID="open-plus"
-              onPress={() => router.push('/plus')}
-            />
-          )}
+          <LinkRow label={t('Nuzzle Plus')} value={plus ? t('On') : t('Off')} testID="open-plus" onPress={() => router.push('/plus')} />
           <LinkRow label={t('Another baby')} value={t('Add')} testID="add-baby" onPress={!plus ? () => router.push('/plus?feature=babies') : Platform.OS === 'ios'
             // asks for the name first, so a second baby never turns up as a nameless "Baby"
             ? () => Alert.prompt(t("Baby's name"), undefined, [
@@ -164,7 +157,52 @@ export default function SettingsScreen() {
           )}
           {/* what is kept and where, a tap away for a parent who wants to check */}
           <LinkRow label={t('Privacy')} value="" testID="privacy" onPress={() => Linking.openURL(PRIVACY_URL).catch(() => {})} />
+          <LinkRow label={t('Terms of use')} value="" testID="terms" onPress={() => Linking.openURL(TERMS_URL).catch(() => {})} />
+          <LinkRow label={t('Support')} value="" testID="support" onPress={() => Linking.openURL(SUPPORT_URL).catch(() => {})} />
+          <LinkRow
+            label={t('Email us')}
+            value={SUPPORT_EMAIL}
+            testID="email"
+            onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(APP_NAME)}`).catch(() => {})}
+          />
+          <LinkRow label={t('Website')} value="" testID="website" onPress={() => Linking.openURL(SITE_URL).catch(() => {})} />
         </Card>
+
+        <QuietButton
+          label={t('Delete all my data')}
+          testID="delete-all"
+          style={styles.left}
+          onPress={() =>
+            // asks first: nothing comes back after this
+            Alert.alert(
+              t('Delete all your data?'),
+              `${Platform.OS === 'ios'
+                ? t('This deletes every feed, bottle, nappy, sleep, pumping and growth record, your babies, settings and reminders, and what the widget and Apple Watch show.')
+                : t('This deletes every feed, bottle, nappy, sleep, pumping and growth record, your babies, settings and reminders.')} ${t(
+                'If backup and sharing is on, the online backup is deleted too, for every phone using your family code. This can\'t be undone. Nuzzle Plus stays, and can be restored.',
+              )}`,
+              [
+                { text: t('Cancel'), style: 'cancel' },
+                {
+                  text: t('Delete'),
+                  style: 'destructive',
+                  onPress: () => {
+                    deleteAllData()
+                      .then((ok) => {
+                        if (!ok) {
+                          Alert.alert(t("Couldn't reach the backup. Check the connection and try again."), t('Nothing was deleted.'));
+                          return;
+                        }
+                        if (router.canDismiss()) router.dismissAll();
+                        router.replace('/welcome');
+                      })
+                      .catch(() => {});
+                  },
+                },
+              ],
+            )
+          }
+        />
 
         <T tone="muted" style={[type.small, { textAlign: 'center', marginTop: space.l }]}>
           {APP_NAME} {Constants.expoConfig?.version ?? ''}
