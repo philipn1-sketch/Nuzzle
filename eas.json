@@ -5,7 +5,9 @@
   },
   "build": {
     "android-apk": {
-      "android": { "buildType": "apk" },
+      "android": {
+        "buildType": "apk"
+      },
       "distribution": "internal"
     },
     "production": {
@@ -21,12 +23,21 @@
       "distribution": "internal",
       "environment": "preview",
       "channel": "preview",
-      "ios": { "simulator": true },
-      "android": { "buildType": "apk" }
+      "ios": {
+        "simulator": true
+      },
+      "android": {
+        "buildType": "apk"
+      }
     }
   },
   "submit": {
-    "production": {},
+    "production": {
+      "ios": {
+        "ascAppId": "6827645359",
+        "appleTeamId": "9QLBWXC74X"
+      }
+    },
     "phone": {}
   }
 }
