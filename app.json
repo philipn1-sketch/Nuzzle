@@ -24,7 +24,7 @@
     },
     "android": {
       "package": "au.com.quickquote.nuzzle",
-      "versionCode": 5,
+      "versionCode": 6,
       "adaptiveIcon": {
         "backgroundColor": "#1A1221",
         "foregroundImage": "./assets/android-icon-foreground.png",
