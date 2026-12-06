@@ -4,7 +4,7 @@ Everything to paste into App Store Connect, in each language Nuzzle supports. Li
 name and subtitle 30 characters, promotional text 170, keywords 100 (commas, no spaces), description 4000.
 `node scripts/check-listing.js` checks the limits.
 
-While every Plus feature is free (`PLUS_FREE_FOR_EVERYONE` in `src/core/plus.ts`), version 1.1.1 says so: the Plus heading becomes "also free, for now", the price line says everything is free, and the payment paragraph is left out. That was applied to all 12 listing languages in App Store Connect; only the English below is updated here.
+Copied from App Store Connect (version 1.1.2, all 12 localizations) on 6 Dec 2026, then changed for the standard price Philip set that day: Plus is US$1.99 a month or US$14.99 a year, with a one week free trial on the yearly plan, and no lifetime unlock. The Plus heading is "Nuzzle Plus" again and the price and renewal paragraph is back. App Store Connect only takes a new description and keywords with a new version, so the live 1.1.2 still says Plus is free for now; this text goes in with the version that turns `PLUS_FREE_FOR_EVERYONE` off.
 
 Shared by every language:
 
@@ -14,7 +14,7 @@ Shared by every language:
 * **Category:** Health & Fitness (secondary: Lifestyle)
 * **Age rating:** 4+ (no objectionable content)
 * **Copyright:** 2026 QuickQuote Group
-* **In app purchases:** Nuzzle Plus Monthly (com.philipnader.nuzzle.plus.monthly, A$1.99, auto renewing, one month) and Nuzzle Plus for Life (com.philipnader.nuzzle.plus.lifetime, A$9.99, non consumable). Turn on Family Sharing for both.
+* **In app purchases:** one subscription group, Nuzzle Plus: Monthly (com.philipnader.nuzzle.plus.monthly, US$1.99, one month) and Yearly (com.philipnader.nuzzle.plus.yearly, US$14.99, one year, one week free trial for new subscribers). Family Sharing on for both. The lifetime unlock (com.philipnader.nuzzle.plus.lifetime) is to be retired from sale. The yearly subscription still has to be created in App Store Connect.
 
 ---
 
@@ -26,7 +26,7 @@ Shared by every language:
 
 **Promotional text:** Tap a side to start. Nuzzle remembers which side is next, shows the time since the last feed on your lock screen, and reminds you when the next one is due.
 
-**Keywords:** breastfeeding,nursing,baby,feed,timer,newborn,bottle,nappy,diaper,pump,sleep,log,tracker,left,right
+**Keywords:** breastfeeding,nursing,baby,feed,timer,newborn,bottle,nappy,diaper,pump,sleep,log,left,right
 
 **Description:**
 
@@ -42,14 +42,14 @@ FREE, ALWAYS
 • Apple Watch app and Siri shortcuts
 • Night and Day looks, large text and VoiceOver support
 
-ALSO FREE, FOR NOW
+NUZZLE PLUS
 • Share feeds with a second phone, with an online backup. No account needed.
 • A gentle daily plan for your baby's age, with the next feed and reminder taken from it
 • Home screen widget
 • Week charts and a one page PDF summary to show your nurse or doctor
 • More than one baby
 
-Everything above is free for now, with nothing to buy.
+Plus is US$1.99 a month or US$14.99 a year, with a one week free trial on the yearly plan (the App Store shows the price in your currency). Payment is charged to your Apple Account. The subscription renews automatically unless cancelled at least 24 hours before the end of the period, in Settings, your name, Subscriptions.
 
 PRIVATE BY DESIGN
 Everything you log stays on your phone. Nothing leaves it unless you turn on backup and sharing yourself. No accounts, no ads, no tracking.
@@ -69,7 +69,7 @@ Privacy Policy: https://quickquote-apps.web.app/nuzzle/privacy
 
 **Promotional text:** Touchez un côté pour commencer. Nuzzle retient le prochain côté, affiche le temps depuis la dernière tétée sur l'écran verrouillé et vous rappelle la suivante.
 
-**Keywords:** allaitement,tétée,bébé,biberon,minuteur,nouveau-né,couche,tire-lait,sommeil,suivi,sein,gauche,droite
+**Keywords:** allaitement,tétée,bébé,biberon,minuteur,nouveau-né,couche,tire-lait,sommeil,sein
 
 **Description:**
 
@@ -92,14 +92,15 @@ NUZZLE PLUS
 • Graphiques de la semaine et résumé PDF d'une page pour vos rendez-vous
 • Plusieurs bébés
 
-Chaque nouveau téléphone bénéficie d'une semaine de Plus offerte. Ensuite, un petit prix mensuel ou un seul paiement à vie, partagé avec votre famille Apple.
+Plus coûte 1,99 $ US par mois ou 14,99 $ US par an, avec une semaine d'essai gratuite sur l'abonnement annuel (l'App Store affiche le prix dans votre devise). Le paiement est débité sur votre compte Apple. L'abonnement se renouvelle automatiquement sauf résiliation au moins 24 heures avant la fin de la période, dans Réglages, votre nom, Abonnements.
 
 PRIVÉ PAR CONCEPTION
 Tout ce que vous notez reste sur votre téléphone, sauf si vous activez vous-même la sauvegarde et le partage. Pas de compte, pas de publicité, pas de suivi.
 
 Nuzzle est un outil de suivi, pas un avis médical. En cas d'inquiétude, parlez-en à votre sage-femme, puéricultrice ou médecin.
 
-Le paiement est facturé à votre identifiant Apple. L'abonnement mensuel se renouvelle automatiquement sauf résiliation au moins 24 heures avant la fin du mois, dans Réglages, votre nom, Abonnements.
+Conditions d'utilisation (CLUF) : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Politique de confidentialité : https://quickquote-apps.web.app/nuzzle/privacy
 
 ---
 
@@ -134,14 +135,15 @@ NUZZLE PLUS
 • Wochendiagramme und eine einseitige PDF-Übersicht für die Vorsorge
 • Mehr als ein Baby
 
-Jedes neue Handy bekommt eine Gratiswoche Plus. Danach ein kleiner Monatspreis oder eine einmalige Zahlung, geteilt mit deiner Apple-Familie.
+Plus kostet 1,99 US$ im Monat oder 14,99 US$ im Jahr, mit einer kostenlosen Probewoche beim Jahresabo (der App Store zeigt den Preis in deiner Währung). Die Zahlung erfolgt über deinen Apple Account. Das Abo verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ablauf des Zeitraums unter Einstellungen, dein Name, Abonnements gekündigt wird.
 
 PRIVAT VON ANFANG AN
 Alles bleibt auf deinem Handy, außer du schaltest Sicherung und Teilen selbst ein. Kein Konto, keine Werbung, kein Tracking.
 
 Nuzzle dient der Aufzeichnung und ersetzt keinen medizinischen Rat. Bei Sorgen wende dich an Hebamme oder Kinderarzt.
 
-Die Zahlung erfolgt über deine Apple-ID. Das Monatsabo verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Monatsende unter Einstellungen, dein Name, Abonnements gekündigt wird.
+Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Datenschutzerklärung: https://quickquote-apps.web.app/nuzzle/privacy
 
 ---
 
@@ -176,14 +178,15 @@ NUZZLE PLUS
 • Gráficos de la semana y un resumen en PDF para la revisión
 • Más de un bebé
 
-Cada teléfono nuevo tiene una semana gratis de Plus. Después, un pequeño precio mensual o un pago único para siempre, compartido con tu familia de Apple.
+Plus cuesta 1,99 US$ al mes o 14,99 US$ al año, con una semana de prueba gratis en el plan anual (el App Store muestra el precio en tu moneda). El pago se carga a tu cuenta de Apple. La suscripción se renueva automáticamente salvo que la canceles al menos 24 horas antes del final del periodo, en Ajustes, tu nombre, Suscripciones.
 
 PRIVADO POR DISEÑO
 Todo lo que anotas se queda en tu teléfono, salvo que tú actives la copia y el uso compartido. Sin cuentas, sin anuncios, sin seguimiento.
 
 Nuzzle es una herramienta de registro, no un consejo médico. Si algo te preocupa, consulta a tu matrona, enfermera o pediatra.
 
-El pago se carga a tu Apple ID. La suscripción mensual se renueva automáticamente salvo que la canceles al menos 24 horas antes de que acabe el mes, en Ajustes, tu nombre, Suscripciones.
+Términos de uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de privacidad: https://quickquote-apps.web.app/nuzzle/privacy
 
 ---
 
@@ -195,7 +198,7 @@ El pago se carga a tu Apple ID. La suscripción mensual se renueva automáticame
 
 **Promotional text:** Tocca un lato per iniziare. Nuzzle ricorda il prossimo lato, mostra il tempo dall'ultima poppata sulla schermata di blocco e ti avvisa per la successiva.
 
-**Keywords:** allattamento,poppata,neonato,biberon,timer,bimbo,pannolino,tiralatte,sonno,diario,seno
+**Keywords:** allattamento,poppata,neonato,biberon,timer,bimbo,pannolino,tiralatte,sonno,seno
 
 **Description:**
 
@@ -218,14 +221,15 @@ NUZZLE PLUS
 • Grafici settimanali e un riepilogo PDF di una pagina per i controlli
 • Più di un bimbo
 
-Ogni nuovo telefono riceve una settimana gratuita di Plus. Poi un piccolo prezzo mensile o un unico pagamento per sempre, condiviso con la tua famiglia Apple.
+Plus costa 1,99 US$ al mese o 14,99 US$ all'anno, con una settimana di prova gratuita sul piano annuale (l'App Store mostra il prezzo nella tua valuta). Il pagamento viene addebitato sul tuo Account Apple. L'abbonamento si rinnova automaticamente se non viene disdetto almeno 24 ore prima della fine del periodo, in Impostazioni, il tuo nome, Abbonamenti.
 
 PRIVATO PER SCELTA
 Tutto ciò che annoti resta sul tuo telefono, a meno che non attivi tu backup e condivisione. Nessun account, niente pubblicità, nessun tracciamento.
 
 Nuzzle è uno strumento per annotare, non un consiglio medico. Per qualsiasi dubbio rivolgiti all'ostetrica o al pediatra.
 
-Il pagamento viene addebitato sul tuo ID Apple. L'abbonamento mensile si rinnova automaticamente se non viene disdetto almeno 24 ore prima della fine del mese, in Impostazioni, il tuo nome, Abbonamenti.
+Termini di utilizzo (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Informativa sulla privacy: https://quickquote-apps.web.app/nuzzle/privacy
 
 ---
 
@@ -260,14 +264,15 @@ NUZZLE PLUS
 • Gráficos da semana e um resumo em PDF para a consulta
 • Mais de um bebê
 
-Todo celular novo ganha uma semana grátis de Plus. Depois, um preço mensal pequeno ou um pagamento único vitalício, compartilhado com sua família Apple.
+O Plus custa US$ 1,99 por mês ou US$ 14,99 por ano, com uma semana de teste grátis no plano anual (a App Store mostra o preço na sua moeda). O pagamento é cobrado na sua Conta Apple. A assinatura renova automaticamente, a menos que seja cancelada pelo menos 24 horas antes do fim do período, em Ajustes, seu nome, Assinaturas.
 
 PRIVADO DESDE O INÍCIO
 Tudo o que você registra fica no seu celular, a menos que você mesmo ative o backup e o compartilhamento. Sem conta, sem anúncios, sem rastreamento.
 
 O Nuzzle é uma ferramenta de registro, não orientação médica. Em caso de dúvida, fale com o pediatra.
 
-O pagamento é cobrado no seu ID Apple. A assinatura mensal renova automaticamente, a menos que seja cancelada pelo menos 24 horas antes do fim do mês, em Ajustes, seu nome, Assinaturas.
+Termos de uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de privacidade: https://quickquote-apps.web.app/nuzzle/privacy
 
 ---
 
@@ -302,14 +307,15 @@ NUZZLE PLUS
 • Weekgrafieken en een samenvatting van één pagina als PDF voor controles
 • Meer dan één baby
 
-Elke nieuwe telefoon krijgt een gratis week Plus. Daarna een klein bedrag per maand of één keer betalen voor altijd, gedeeld met je Apple gezin.
+Plus kost US$ 1,99 per maand of US$ 14,99 per jaar, met een gratis proefweek bij het jaarabonnement (de App Store toont de prijs in jouw valuta). De betaling wordt via je Apple Account afgeschreven. Het abonnement wordt automatisch verlengd, tenzij je het minstens 24 uur voor het einde van de periode opzegt in Instellingen, je naam, Abonnementen.
 
 PRIVÉ VANAF HET BEGIN
 Alles wat je noteert blijft op je telefoon, tenzij je zelf back-up en delen aanzet. Geen account, geen advertenties, geen tracking.
 
 Nuzzle is een hulpmiddel om bij te houden, geen medisch advies. Heb je zorgen, neem dan contact op met het consultatiebureau of je huisarts.
 
-De betaling gaat via je Apple ID. Het maandabonnement wordt automatisch verlengd, tenzij je minstens 24 uur voor het einde van de maand opzegt in Instellingen, je naam, Abonnementen.
+Gebruiksvoorwaarden (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacybeleid: https://quickquote-apps.web.app/nuzzle/privacy
 
 ---
 
@@ -321,7 +327,7 @@ De betaling gaat via je Apple ID. Het maandabonnement wordt automatisch verlengd
 
 **Promotional text:** 左右をタップするだけで授乳を開始。次はどちらから始めるかを覚え、前回の授乳からの時間をロック画面に表示し、次の授乳の時間にお知らせします。
 
-**Keywords:** 授乳,母乳,ミルク,赤ちゃん,新生児,タイマー,記録,おむつ,搾乳,睡眠,育児,左右
+**Keywords:** 母乳,ミルク,赤ちゃん,新生児,タイマー,おむつ,搾乳,睡眠,育児
 
 **Description:**
 
@@ -344,14 +350,15 @@ NUZZLE PLUS
 • 週のグラフと健診用の1ページPDF
 • 複数の赤ちゃん
 
-新しいスマホは最初の1週間、Plusを無料で使えます。その後は手頃な月額、または買い切りで、Appleのファミリーと共有できます。
+Plusは月額1.99米ドルまたは年額14.99米ドルで、年額プランには1週間の無料トライアルがあります（App Storeにはお住まいの国の通貨で表示されます）。お支払いはApple Accountに請求されます。期間終了の24時間前までに「設定」＞自分の名前＞「サブスクリプション」で解約しない限り、自動更新されます。
 
 プライバシーを大切に
 記録はすべてスマホの中に保存され、バックアップと共有をご自身でオンにしない限り外に出ることはありません。アカウントも広告もトラッキングもありません。
 
 Nuzzleは記録のためのツールで、医療上のアドバイスではありません。気になることがあれば、助産師や小児科医に相談してください。
 
-お支払いはApple IDに請求されます。月額プランは、月末の24時間前までに設定、ご自分の名前、サブスクリプションで解約しない限り自動更新されます。
+利用規約（EULA）：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+プライバシーポリシー：https://quickquote-apps.web.app/nuzzle/privacy
 
 ---
 
@@ -363,7 +370,7 @@ Nuzzleは記録のためのツールで、医療上のアドバイスではあ�
 
 **Promotional text:** 한쪽을 탭하면 수유가 시작돼요. Nuzzle은 다음에 시작할 쪽을 기억하고, 지난 수유 후 시간을 잠금 화면에 보여 주며, 다음 수유 시간을 알려 드려요.
 
-**Keywords:** 수유,모유,모유수유,아기,신생아,젖병,타이머,기록,기저귀,유축,수면,육아
+**Keywords:** 모유,아기,신생아,젖병,타이머,기저귀,유축,수면,육아
 
 **Description:**
 
@@ -386,14 +393,15 @@ NUZZLE PLUS
 • 주간 차트와 검진용 한 장짜리 PDF 요약
 • 둘 이상의 아기
 
-새 휴대폰은 Plus를 일주일 동안 무료로 써요. 그 후에는 부담 없는 월 요금 또는 한 번 결제로 평생, Apple 가족과 공유돼요.
+Plus는 월 1.99미국 달러 또는 연 14.99미국 달러이며, 연간 요금제에는 1주 무료 체험이 있어요(App Store에는 현지 통화로 표시돼요). 결제는 Apple 계정으로 청구돼요. 기간 종료 최소 24시간 전에 설정 > 내 이름 > 구독에서 취소하지 않으면 자동으로 갱신돼요.
 
 처음부터 개인정보 보호
 기록한 모든 것은 휴대폰에만 있고, 직접 백업과 공유를 켜지 않는 한 밖으로 나가지 않아요. 계정, 광고, 추적이 없어요.
 
 Nuzzle은 기록을 위한 도구이며 의학적 조언이 아니에요. 걱정되는 점이 있으면 간호사나 소아과 의사와 상담하세요.
 
-결제는 Apple ID로 청구돼요. 월간 구독은 월말 24시간 전까지 설정, 내 이름, 구독에서 취소하지 않으면 자동으로 갱신돼요.
+이용 약관(EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+개인정보 처리방침: https://quickquote-apps.web.app/nuzzle/privacy
 
 ---
 
@@ -405,7 +413,7 @@ Nuzzle은 기록을 위한 도구이며 의학적 조언이 아니에요. 걱정
 
 **Promotional text:** 轻点一侧即可开始。Nuzzle 记住下次从哪一侧开始，在锁屏上显示距上次喂奶的时间，并在下次喂奶时提醒你。
 
-**Keywords:** 喂奶,母乳,哺乳,宝宝,新生儿,奶瓶,计时,记录,尿布,吸奶,睡眠,育儿
+**Keywords:** 母乳,哺乳,宝宝,新生儿,奶瓶,计时,尿布,吸奶,睡眠,育儿,喂养
 
 **Description:**
 
@@ -428,14 +436,15 @@ NUZZLE PLUS
 • 每周图表和体检用一页 PDF 摘要
 • 多个宝宝
 
-每部新手机可免费使用 Plus 一周。之后可按月低价订阅，或一次性终身购买，并与 Apple 家庭共享。
+Plus 每月 1.99 美元或每年 14.99 美元，年度方案可免费试用一周（App Store 会以你所在地区的货币显示价格）。费用将从你的 Apple 账户扣除。除非在当期结束前至少24小时在“设置”>你的姓名>“订阅”中取消，订阅将自动续订。
 
 隐私优先
 你记录的一切都保存在手机上，除非你自己开启备份与共享。没有账号，没有广告，没有追踪。
 
 Nuzzle 是记录工具，不是医疗建议。如有担心，请咨询护士或儿科医生。
 
-费用从你的 Apple ID 扣除。按月订阅会自动续订，除非在月底前至少24小时于设置、你的名字、订阅中取消。
+使用条款（EULA）：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+隐私政策：https://quickquote-apps.web.app/nuzzle/privacy
 
 ---
 
