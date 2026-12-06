@@ -5,7 +5,7 @@ module.exports = {
   type: 'watch-widget',
   name: 'NuzzleComplication',
   displayName: 'Nuzzle',
-  bundleIdentifier: '.watch.complication',
+  bundleIdentifier: '.watch.feedwidget',
   deploymentTarget: '10.0',
   frameworks: ['SwiftUI', 'WidgetKit'],
   entitlements: {
