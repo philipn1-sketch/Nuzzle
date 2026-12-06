@@ -9,7 +9,6 @@ import nl from '../locales/nl';
 import pt from '../locales/pt';
 import zh from '../locales/zh';
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { keys } = require('../../../scripts/i18n-keys') as { keys: () => string[] };
 
 const ALL: Record<string, Dictionary> = { de, es, fr, it: italian, ja, ko, nl, pt, zh };
