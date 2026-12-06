@@ -1,0 +1,11 @@
+/* Made from the phone's translations by the Watch strings script. */
+"left" = "왼쪽";
+"right" = "오른쪽";
+"Baby" = "아기";
+"No feeds yet" = "아직 수유 기록이 없어요";
+"Since last feed" = "지난 수유부터";
+"Paused on the %@" = "%@ 일시정지";
+"Feeding on the %@" = "%@ 수유 중";
+"Start on the %@" = "%@부터 시작";
+"Time since the last feed, or the feed being timed." = "마지막 수유 후 지난 시간, 또는 진행 중인 수유.";
+"Nuzzle" = "Nuzzle";

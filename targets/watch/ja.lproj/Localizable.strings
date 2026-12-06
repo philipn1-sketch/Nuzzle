@@ -1,0 +1,15 @@
+/* Made from the phone's translations by the Watch strings script. */
+"left" = "左";
+"right" = "右";
+"Left" = "左";
+"Right" = "右";
+"Done" = "完了";
+"Baby" = "赤ちゃん";
+"Next feed in" = "次の授乳まで";
+"Since the last feed started" = "前回の授乳開始から";
+"No feeds yet" = "まだ授乳がありません";
+"Sent to your iPhone" = "iPhoneに送信しました";
+"Paused on the %@" = "%@で一時停止中";
+"Feeding on the %@" = "%@で授乳中";
+"Ended on the %@" = "最後は%@";
+"Saved on your watch. Your iPhone gets it when it is near." = "ウォッチに保存しました。iPhoneが近くにあるときに届きます。";

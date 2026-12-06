@@ -1,0 +1,15 @@
+/* Made from the phone's translations by the Watch strings script. */
+"left" = "sinistro";
+"right" = "destro";
+"Left" = "Sinistro";
+"Right" = "Destro";
+"Done" = "Fine";
+"Baby" = "Bimbo";
+"Next feed in" = "Prossima poppata tra";
+"Since the last feed started" = "Dall'inizio dell'ultima poppata";
+"No feeds yet" = "Ancora nessuna poppata";
+"Sent to your iPhone" = "Inviato al tuo iPhone";
+"Paused on the %@" = "In pausa sul %@";
+"Feeding on the %@" = "Poppata sul %@";
+"Ended on the %@" = "Finita sul %@";
+"Saved on your watch. Your iPhone gets it when it is near." = "Salvato sull'orologio. Il tuo iPhone lo riceve quando è vicino.";

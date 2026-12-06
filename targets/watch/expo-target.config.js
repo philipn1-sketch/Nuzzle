@@ -6,7 +6,11 @@ module.exports = {
   bundleIdentifier: '.watch',
   deploymentTarget: '10.0',
   icon: '../../assets/icon.png',
-  frameworks: ['SwiftUI', 'WatchConnectivity'],
+  frameworks: ['SwiftUI', 'WatchConnectivity', 'WidgetKit'],
+  // shared with the complication, which shows what the Watch shows
+  entitlements: {
+    'com.apple.security.application-groups': ['group.com.quickquotegroup.nuzzle'],
+  },
   colors: {
     $accent: { color: '#A8456A', darkColor: '#EBA3B9' },
   },

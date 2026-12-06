@@ -1,0 +1,15 @@
+/* Made from the phone's translations by the Watch strings script. */
+"left" = "links";
+"right" = "rechts";
+"Left" = "Links";
+"Right" = "Rechts";
+"Done" = "Klaar";
+"Baby" = "Baby";
+"Next feed in" = "Volgende voeding over";
+"Since the last feed started" = "Sinds het begin van de laatste voeding";
+"No feeds yet" = "Nog geen voedingen";
+"Sent to your iPhone" = "Naar je iPhone gestuurd";
+"Paused on the %@" = "Gepauzeerd %@";
+"Feeding on the %@" = "Voeden %@";
+"Ended on the %@" = "Geëindigd %@";
+"Saved on your watch. Your iPhone gets it when it is near." = "Opgeslagen op je horloge. Je iPhone krijgt het zodra hij in de buurt is.";

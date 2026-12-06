@@ -1,0 +1,11 @@
+/* Made from the phone's translations by the Watch strings script. */
+"left" = "gauche";
+"right" = "droite";
+"Baby" = "Bébé";
+"No feeds yet" = "Aucune tétée";
+"Since last feed" = "Depuis la dernière tétée";
+"Paused on the %@" = "En pause à %@";
+"Feeding on the %@" = "Tétée à %@";
+"Start on the %@" = "Commencer à %@";
+"Time since the last feed, or the feed being timed." = "Temps depuis la dernière tétée, ou la tétée en cours.";
+"Nuzzle" = "Nuzzle";

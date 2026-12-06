@@ -1,0 +1,15 @@
+/* Made from the phone's translations by the Watch strings script. */
+"left" = "gauche";
+"right" = "droite";
+"Left" = "Gauche";
+"Right" = "Droite";
+"Done" = "Terminé";
+"Baby" = "Bébé";
+"Next feed in" = "Prochaine tétée dans";
+"Since the last feed started" = "Depuis le début de la dernière tétée";
+"No feeds yet" = "Aucune tétée";
+"Sent to your iPhone" = "Envoyé à votre iPhone";
+"Paused on the %@" = "En pause à %@";
+"Feeding on the %@" = "Tétée à %@";
+"Ended on the %@" = "Fini à %@";
+"Saved on your watch. Your iPhone gets it when it is near." = "Enregistré sur votre montre. Votre iPhone le recevra dès qu'il sera à proximité.";

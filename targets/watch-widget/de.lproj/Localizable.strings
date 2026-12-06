@@ -1,0 +1,11 @@
+/* Made from the phone's translations by the Watch strings script. */
+"left" = "links";
+"right" = "rechts";
+"Baby" = "Baby";
+"No feeds yet" = "Noch keine Mahlzeiten";
+"Since last feed" = "Seit der letzten Mahlzeit";
+"Paused on the %@" = "Pausiert (%@)";
+"Feeding on the %@" = "Stillen %@";
+"Start on the %@" = "Beginne %@";
+"Time since the last feed, or the feed being timed." = "Zeit seit der letzten Mahlzeit oder die laufende Mahlzeit.";
+"Nuzzle" = "Nuzzle";

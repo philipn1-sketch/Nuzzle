@@ -1,9 +1,15 @@
 import SwiftUI
 import WatchConnectivity
+import WidgetKit
 
 // Nuzzle on the Apple Watch: the time since the last feed, the side to start on, and Left, Right and Done.
-// The iPhone keeps the feeds; the Watch shows the latest copy it was sent and passes taps back,
-// with the time of each tap, so a feed starts when she tapped even if the phone hears a moment later.
+// The iPhone keeps the feeds. The Watch shows the latest copy it was sent, and works on by itself when
+// the phone is out of reach: each tap changes what the Watch shows straight away and is queued for the
+// phone with the time it was made, so a feed starts when she tapped even if the phone hears much later.
+// When the phone's next copy says it has a tap (`watchAt`), the Watch lets that tap go.
+
+/// The app group the Watch shares with its complication.
+let watchGroup = "group.com.quickquotegroup.nuzzle"
 
 struct Glance: Codable, Equatable {
   var name: String
@@ -16,12 +22,89 @@ struct Glance: Codable, Equatable {
   var pausedAt: Double
   /// The end of her window; missing from phones on an older version.
   var dueAt: Double?
-  /// Fixed words in her language, sent by the phone; English when missing.
+  /// Fixed words in her language, sent by the phone. The Watch uses its own translations first.
   var words: [String: String]?
+  /// The time of the latest Watch tap the phone has taken in.
+  var watchAt: Double?
+  /// The start of the feed being timed.
+  var feedStart: Double?
+  /// Her gap between feeds, for the next feed countdown after a feed saved on the Watch.
+  var gapMs: Double?
 
-  static let empty = Glance(name: "Baby", lastStart: 0, lastLine: "", next: "", letter: "", feeding: "", timerFrom: 0, pausedAt: 0, dueAt: nil, words: nil)
+  static let empty = Glance(name: "", lastStart: 0, lastLine: "", next: "", letter: "", feeding: "", timerFrom: 0, pausedAt: 0)
 
-  func word(_ key: String, _ english: String) -> String { words?[key] ?? english }
+  var isFeeding: Bool { !feeding.isEmpty }
+}
+
+/// A tap made on the Watch, kept until the phone has it.
+struct WatchTap: Codable, Equatable {
+  var action: String
+  var at: Double
+}
+
+enum Words {
+  static func side(_ letter: String) -> String {
+    letter == "L" ? String(localized: "left") : String(localized: "right")
+  }
+  static func sideName(_ letter: String) -> String {
+    letter == "L" ? String(localized: "Left") : String(localized: "Right")
+  }
+  static func feeding(_ g: Glance) -> String {
+    let format = g.pausedAt > 0 ? String(localized: "Paused on the %@") : String(localized: "Feeding on the %@")
+    return String(format: format, side(g.letter))
+  }
+  static func ended(_ letter: String) -> String {
+    String(format: String(localized: "Ended on the %@"), side(letter))
+  }
+}
+
+/// Applies the Watch's own taps on top of the phone's copy, the same way the phone does.
+enum Feeding {
+  static let minFeedMs: Double = 5_000
+
+  static func apply(_ tap: WatchTap, to g: Glance) -> Glance {
+    var g = g
+    let at = tap.at
+    switch tap.action {
+    case "L", "R":
+      if !g.isFeeding {
+        g.feeding = "running"
+        g.letter = tap.action
+        g.timerFrom = at
+        g.pausedAt = 0
+        g.feedStart = at
+      } else if g.pausedAt > 0 {
+        // carry on: the pause is left out of the time fed
+        g.timerFrom += at - g.pausedAt
+        g.pausedAt = 0
+        g.letter = tap.action
+      } else if g.letter == tap.action {
+        g.pausedAt = at
+      } else {
+        g.letter = tap.action
+      }
+      g.feeding = Words.feeding(g)
+    case "done":
+      guard g.isFeeding else { return g }
+      let end = g.pausedAt > 0 ? g.pausedAt : at
+      let saved = end - g.timerFrom >= minFeedMs
+      if saved {
+        g.lastStart = g.feedStart ?? g.timerFrom
+        g.lastLine = Words.ended(g.letter)
+        let next = g.letter == "L" ? "R" : "L"
+        g.next = Words.sideName(next)
+        g.letter = next
+        g.dueAt = g.lastStart + (g.gapMs ?? 7_200_000)
+      }
+      g.feeding = ""
+      g.timerFrom = 0
+      g.pausedAt = 0
+      g.feedStart = 0
+    default:
+      break
+    }
+    return g
+  }
 }
 
 enum Palette {
@@ -34,18 +117,31 @@ enum Palette {
 }
 
 final class PhoneLink: NSObject, ObservableObject, WCSessionDelegate {
-  @Published var glance: Glance
-  @Published var waiting = false
+  /// What the Watch shows: the phone's copy with any taps it doesn't have yet.
+  @Published private(set) var glance: Glance
+  /// Taps the phone doesn't have yet, oldest first.
+  @Published private(set) var pending: [WatchTap]
+  @Published private(set) var reachable = false
 
-  private static let saved = "nuzzle.glance"
+  private var fromPhone: Glance
+  private let store = UserDefaults(suiteName: watchGroup) ?? .standard
+
+  private static let phoneKey = "nuzzle.watch.phone"
+  private static let pendingKey = "nuzzle.watch.pending"
+  /// Read by the complication.
+  static let shownKey = "nuzzle.watch.glance"
+  /// Where versions before 1.2 kept the phone's copy.
+  private static let oldKey = "nuzzle.glance"
 
   override init() {
-    if let data = UserDefaults.standard.data(forKey: Self.saved), let g = try? JSONDecoder().decode(Glance.self, from: data) {
-      glance = g
-    } else {
-      glance = .empty
-    }
+    let decoder = JSONDecoder()
+    let old = UserDefaults.standard.data(forKey: Self.oldKey)
+    let saved = store.data(forKey: Self.phoneKey) ?? old
+    fromPhone = saved.flatMap { try? decoder.decode(Glance.self, from: $0) } ?? .empty
+    pending = store.data(forKey: Self.pendingKey).flatMap { try? decoder.decode([WatchTap].self, from: $0) } ?? []
+    glance = .empty
     super.init()
+    rebuild()
     if WCSession.isSupported() {
       WCSession.default.delegate = self
       WCSession.default.activate()
@@ -53,9 +149,19 @@ final class PhoneLink: NSObject, ObservableObject, WCSessionDelegate {
   }
 
   func tap(_ action: String) {
-    let message: [String: Any] = ["action": action, "at": Date().timeIntervalSince1970 * 1000]
-    waiting = true
+    // a tap a moment after the last is still later, so the phone can tell them apart
+    let now = Date().timeIntervalSince1970 * 1000
+    let at = max(now, (pending.last?.at ?? 0) + 1, (fromPhone.watchAt ?? 0) + 1)
+    let tap = WatchTap(action: action, at: at)
+    pending.append(tap)
+    rebuild()
+    send(tap)
+  }
+
+  private func send(_ tap: WatchTap) {
+    let message: [String: Any] = ["action": tap.action, "at": tap.at]
     let session = WCSession.default
+    guard session.activationState == .activated else { return } // sent again once the session is up
     if session.isReachable {
       session.sendMessage(message, replyHandler: nil) { _ in
         // not reachable after all: queue it, it arrives when the phone wakes
@@ -66,21 +172,54 @@ final class PhoneLink: NSObject, ObservableObject, WCSessionDelegate {
     }
   }
 
+  /// Rebuilds what is shown, saves it for next launch and the complication, and refreshes the complication.
+  private func rebuild() {
+    var shown = fromPhone
+    for tap in pending { shown = Feeding.apply(tap, to: shown) }
+    glance = shown
+    let encoder = JSONEncoder()
+    if let data = try? encoder.encode(fromPhone) { store.set(data, forKey: Self.phoneKey) }
+    if let data = try? encoder.encode(pending) { store.set(data, forKey: Self.pendingKey) }
+    if let data = try? encoder.encode(shown) { store.set(data, forKey: Self.shownKey) }
+    WidgetCenter.shared.reloadAllTimelines()
+  }
+
   private func apply(_ context: [String: Any]) {
     guard let json = context["glance"] as? String, let g = try? JSONDecoder().decode(Glance.self, from: Data(json.utf8)) else { return }
     DispatchQueue.main.async {
-      self.glance = g
-      self.waiting = false
-      if let data = try? JSONEncoder().encode(g) { UserDefaults.standard.set(data, forKey: Self.saved) }
+      self.fromPhone = g
+      // the phone has every tap up to watchAt; an older phone doesn't say, and had them all once it answers
+      if let had = g.watchAt {
+        self.pending.removeAll { $0.at <= had }
+      } else {
+        self.pending.removeAll()
+      }
+      self.rebuild()
     }
+  }
+
+  private func updateReachable(_ session: WCSession) {
+    let now = session.isReachable
+    DispatchQueue.main.async { self.reachable = now }
   }
 
   func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
     apply(session.receivedApplicationContext)
+    updateReachable(session)
+    // taps from before this launch that the system no longer holds for the phone: send them again.
+    // The phone takes each tap once, by its time, so a copy that arrives twice changes nothing.
+    DispatchQueue.main.async {
+      guard activationState == .activated, session.outstandingUserInfoTransfers.isEmpty else { return }
+      self.pending.forEach(self.send)
+    }
   }
 
   func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
     apply(applicationContext)
+  }
+
+  func sessionReachabilityDidChange(_ session: WCSession) {
+    updateReachable(session)
   }
 }
 
@@ -94,6 +233,8 @@ struct SideButton: View {
     Button(action: action) {
       Text(label)
         .font(.system(size: 18, weight: .bold, design: .rounded))
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
         .frame(maxWidth: .infinity, minHeight: 44)
         .foregroundStyle(highlighted ? Palette.bg : Palette.ink)
         .background(RoundedRectangle(cornerRadius: 14).fill(highlighted ? color : Palette.surface))
@@ -107,14 +248,14 @@ struct ContentView: View {
 
   var body: some View {
     let g = link.glance
-    let feeding = !g.feeding.isEmpty
+    let feeding = g.isFeeding
     ScrollView {
       VStack(alignment: .leading, spacing: 8) {
-        Text(g.name)
+        Text(g.name.isEmpty ? String(localized: "Baby") : g.name)
           .font(.system(size: 15, weight: .bold, design: .rounded))
           .foregroundStyle(Palette.ink)
         if feeding {
-          Text(g.feeding)
+          Text(Words.feeding(g))
             .font(.system(size: 14, weight: .semibold, design: .rounded))
             .foregroundStyle(g.letter == "L" ? Palette.left : Palette.right)
           Text(
@@ -125,7 +266,7 @@ struct ContentView: View {
           .font(.system(size: 34, weight: .bold, design: .rounded).monospacedDigit())
           .foregroundStyle(Palette.ink)
         } else if let due = g.dueAt, due / 1000 > Date().timeIntervalSince1970, g.lastStart > 0 {
-          Text(g.word("nextIn", "Next feed in"))
+          Text("Next feed in")
             .font(.system(size: 13, weight: .medium, design: .rounded))
             .foregroundStyle(Palette.muted)
           Text(
@@ -138,7 +279,7 @@ struct ContentView: View {
             .font(.system(size: 13, weight: .medium, design: .rounded))
             .foregroundStyle(Palette.muted)
         } else if g.lastStart > 0 {
-          Text(g.word("sinceStarted", "Since the last feed started"))
+          Text("Since the last feed started")
             .font(.system(size: 13, weight: .medium, design: .rounded))
             .foregroundStyle(Palette.muted)
           Text(Date(timeIntervalSince1970: g.lastStart / 1000), style: .relative)
@@ -149,18 +290,18 @@ struct ContentView: View {
             .font(.system(size: 13, weight: .medium, design: .rounded))
             .foregroundStyle(Palette.muted)
         } else {
-          Text(g.word("noFeeds", "No feeds yet"))
+          Text("No feeds yet")
             .font(.system(size: 15, weight: .medium, design: .rounded))
             .foregroundStyle(Palette.muted)
         }
 
         HStack(spacing: 8) {
-          SideButton(label: g.word("left", "Left"), color: Palette.left, highlighted: g.letter == "L") { link.tap("L") }
-          SideButton(label: g.word("right", "Right"), color: Palette.right, highlighted: g.letter == "R") { link.tap("R") }
+          SideButton(label: String(localized: "Left"), color: Palette.left, highlighted: g.letter == "L") { link.tap("L") }
+          SideButton(label: String(localized: "Right"), color: Palette.right, highlighted: g.letter == "R") { link.tap("R") }
         }
         if feeding {
           Button { link.tap("done") } label: {
-            Text(g.word("done", "Done"))
+            Text("Done")
               .font(.system(size: 18, weight: .bold, design: .rounded))
               .frame(maxWidth: .infinity, minHeight: 44)
               .foregroundStyle(Palette.bg)
@@ -168,10 +309,11 @@ struct ContentView: View {
           }
           .buttonStyle(.plain)
         }
-        if link.waiting {
-          Text(g.word("sent", "Sent to your iPhone"))
+        if !link.pending.isEmpty {
+          Text(link.reachable ? "Sent to your iPhone" : "Saved on your watch. Your iPhone gets it when it is near.")
             .font(.system(size: 12, weight: .medium, design: .rounded))
             .foregroundStyle(Palette.muted)
+            .fixedSize(horizontal: false, vertical: true)
         }
       }
       .frame(maxWidth: .infinity, alignment: .leading)

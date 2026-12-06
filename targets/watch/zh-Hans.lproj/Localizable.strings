@@ -1,0 +1,15 @@
+/* Made from the phone's translations by the Watch strings script. */
+"left" = "左侧";
+"right" = "右侧";
+"Left" = "左";
+"Right" = "右";
+"Done" = "完成";
+"Baby" = "宝宝";
+"Next feed in" = "距下次喂奶";
+"Since the last feed started" = "距上次喂奶开始";
+"No feeds yet" = "还没有喂奶记录";
+"Sent to your iPhone" = "已发送到 iPhone";
+"Paused on the %@" = "%@已暂停";
+"Feeding on the %@" = "%@喂奶中";
+"Ended on the %@" = "最后是%@";
+"Saved on your watch. Your iPhone gets it when it is near." = "已保存在手表上。iPhone 在附近时会收到。";

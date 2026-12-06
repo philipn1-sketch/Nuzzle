@@ -1,0 +1,15 @@
+/* Made from the phone's translations by the Watch strings script. */
+"left" = "왼쪽";
+"right" = "오른쪽";
+"Left" = "왼쪽";
+"Right" = "오른쪽";
+"Done" = "완료";
+"Baby" = "아기";
+"Next feed in" = "다음 수유까지";
+"Since the last feed started" = "지난 수유 시작부터";
+"No feeds yet" = "아직 수유 기록이 없어요";
+"Sent to your iPhone" = "iPhone으로 보냈어요";
+"Paused on the %@" = "%@ 일시정지";
+"Feeding on the %@" = "%@ 수유 중";
+"Ended on the %@" = "마지막은 %@";
+"Saved on your watch. Your iPhone gets it when it is near." = "워치에 저장했어요. iPhone이 가까이 있으면 전달돼요.";

@@ -1,0 +1,11 @@
+/* Made from the phone's translations by the Watch strings script. */
+"left" = "左侧";
+"right" = "右侧";
+"Baby" = "宝宝";
+"No feeds yet" = "还没有喂奶记录";
+"Since last feed" = "距上次喂奶";
+"Paused on the %@" = "%@已暂停";
+"Feeding on the %@" = "%@喂奶中";
+"Start on the %@" = "从%@开始";
+"Time since the last feed, or the feed being timed." = "距上次喂奶的时间，或正在计时的喂奶。";
+"Nuzzle" = "Nuzzle";

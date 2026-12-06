@@ -1,0 +1,15 @@
+/* Made from the phone's translations by the Watch strings script. */
+"left" = "left";
+"right" = "right";
+"Left" = "Left";
+"Right" = "Right";
+"Done" = "Done";
+"Baby" = "Baby";
+"Next feed in" = "Next feed in";
+"Since the last feed started" = "Since the last feed started";
+"No feeds yet" = "No feeds yet";
+"Sent to your iPhone" = "Sent to your iPhone";
+"Paused on the %@" = "Paused on the %@";
+"Feeding on the %@" = "Feeding on the %@";
+"Ended on the %@" = "Ended on the %@";
+"Saved on your watch. Your iPhone gets it when it is near." = "Saved on your watch. Your iPhone gets it when it is near.";
